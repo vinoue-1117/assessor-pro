@@ -28,14 +28,14 @@ O bot instalado guarda o ponteiro. A skill completa é baixada da branch `stable
 | Rota | Pedido | Entrega |
 | --- | --- | --- |
 | Pergunta rápida | um número de mercado: Selic, CDI, IPCA, taxa do Tesouro Direto, cotação | no chat, só o número, com a fonte e o horário da chamada |
-| Objeção | o que o cliente disse contra uma oferta, um produto ou o mercado, ou como responder a ele | a leitura (objeção certa, em parte certa ou errada), o rascunho para o cliente, as fontes e as ressalvas |
+| Objeção | o que o cliente disse contra uma oferta, um produto ou o mercado, ou como responder a ele | a leitura (objeção certa, em parte certa, errada ou fora do perfil), o rascunho para o cliente, as fontes e as ressalvas |
 | Fora das rotas | carteira, título para um valor, saldo ou posição | uma linha: o bot ainda não faz isso |
 
 O rascunho da objeção tem formato fixo: reconhece a objeção (e a confirma quando ela é certa), dá o fato que responde com a fonte, diz o risco verdadeiro que ela toca e termina com uma pergunta de volta ao cliente. Produto fora do perfil do cliente não recebe argumento de venda: o rascunho confirma a objeção e pergunta o que o cliente procura. O enquadramento sai da política, da classificação de risco do produto ou, sem as duas, só do caso claro (renda variável ou capital sem proteção para o perfil conservador).
 
 ## Política de recomendação
 
-A política de recomendação do escritório fica fora deste repositório: é uma skill própria do bot, gravada e mantida pelo dono. Toda sugestão cita a vigência dela, e o ajuste que o assessor faz na conversa sai com o valor da política ao lado. Sem a política instalada, o bot diz isso e não sugere produto no lugar do que o assessor trouxe.
+A política de recomendação do escritório fica fora deste repositório: é uma skill própria do bot, gravada e mantida pelo dono. Toda sugestão cita a vigência dela, e o ajuste que o assessor faz na conversa sai com o valor da política ao lado. Sem a política instalada, a resposta da objeção diz isso nas ressalvas e não sugere produto no lugar do que o assessor trouxe.
 
 ## Script
 

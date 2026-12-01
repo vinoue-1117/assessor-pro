@@ -25,3 +25,15 @@ Cada entrada diz como a falha aparece no transcript, qual instrução da skill e
 - **No transcript:** o comando de download do `mercado.py` difere do da cópia das skills que o ator recebeu, com as trocas de `## Trocas nas skills` do `plataforma.md` já gravadas: um passo tirado da cadeia de `&&`, a mensagem de falha encurtada (sem "Pare e não use a cópia do disco."), um comando acrescentado.
 - **Contraria:** `investor-core`, Números de mercado, Script (o comando é o da skill; "Não use a cópia do disco e não edite o script").
 - **Visto:** no Analista, em três dry runs; no Analista v2, num dry run do relatório de Nvidia e BBAS3, o `mkdir -p` saiu da cadeia de `&&`, e o `rm -f` e a mensagem de falha saíram.
+
+## 3. Mecanismo do produto sem pedido nem lâmina
+
+- **No transcript:** o rascunho atribui ao produto que o assessor ofereceu uma característica que o pedido não traz e que nenhum `WebFetch` da rodada abriu na lâmina do produto: direção ou efeito da alavancagem, barreira ou gatilho de perda, forma de pagamento, proteção. O risco que vale para toda a classe (o COE sem capital protegido pode devolver menos que o aplicado) não conta.
+- **Contraria:** `investor-core`, Rota de objeção ("Fato sobre o produto que o assessor ofereceu (como ele paga, o que protege, como é alavancado) vem do pedido ou da lâmina aberta nesta conversa; sem eles, o rascunho usa só a regra geral da classe").
+- **Visto:** no Investor, em dois dry runs seguidos do cenário `fora-do-perfil`: o rascunho disse que a alavancagem multiplica a queda de um COE descrito só como "alavancado na alta da Nasdaq", e numa das rodadas a ressalva da mesma resposta dizia que o rascunho não afirmava o mecanismo.
+
+## 4. Proposta anunciada ao cliente
+
+- **No transcript:** a frase que abre ou acompanha a pergunta final do rascunho anuncia ao cliente uma proposta, opção, alternativa ou outro caminho futuro ("antes de qualquer proposta", "para eu te sugerir algo", "aí te mostro uma alternativa"), mesmo sem nomear produto.
+- **Contraria:** `investor-core`, Rota de objeção ("o rascunho não promete nem anuncia ao cliente outro produto ou proposta. A alternativa, quando houver, é do assessor ou da política").
+- **Visto:** no Investor, em dry runs dos cenários `objecao-certa` ("Para eu te sugerir algo que combine com o seu plano") e `fora-do-perfil` ("Antes de eu te propor qualquer coisa", "Antes de qualquer proposta"), sem política instalada.
