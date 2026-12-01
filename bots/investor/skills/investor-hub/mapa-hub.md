@@ -16,7 +16,7 @@ Como cada pedido é atendido (o "Meio" de cada pedido):
 
 - **export**: o bot clica no botão de exportar da página e passa o arquivo baixado (`.xlsx`) ao script que lê o export. O mapa diz o botão, o nome do arquivo quando conferido e as colunas que o pedido usa. Número sai só daqui.
 - **menu**: o bot lê os nomes de menu, abas e botões para dizer o que a página oferece. Não sai número.
-- **sem meio**: a página não tem export. O bot pode citar o que é texto na tabela (nome, tipo, estratégia, situação), mas nenhum número (taxa, prazo, valor, data). Pedido que depende de número ("taxa abaixo de 1%", "vence em 2027") recebe a resposta de que o dado está na página e o bot não o lê dali.
+- **sem meio**: a página não tem export que o script leia. O bot pode citar o que é texto na tabela (nome, tipo, estratégia, situação), mas nenhum número (taxa, prazo, valor, data). Pedido que depende de número ("taxa abaixo de 1%", "vence em 2027") recebe a resposta de que o dado está na página e o bot não o lê dali.
 
 Pedido que não está na lista abaixo: diga ao assessor que o mapa não cobre e não navegue fora dele.
 
@@ -37,8 +37,8 @@ Pedidos que o mapa cobre:
 - Saldo em conta dos clientes hoje e o que entra ou sai em D+1 a D+3: tela `Relatórios operacionais`, "Saldo Consolidado". Meio: export.
 - Quem tem um ativo, fundo ou emissor; o que vence num mês; a carteira de um cliente por produto e fator de risco: tela `Relatórios operacionais`, "Diversificação". Meio: export.
 - Perfil, segmento, suitability, patrimônio e captação do mês de cada cliente: tela `Relatórios operacionais`, "Positivador". Meio: export.
-- Entradas e saídas de dinheiro num dia: tela `Relatórios operacionais`, "Captação". Meio: export.
-- Contas habilitadas, ativadas, reativadas ou evadidas num dia: tela `Relatórios operacionais`, "Contas". Meio: export.
+- Entradas e saídas de dinheiro no último dia atualizado: tela `Relatórios operacionais`, "Captação". Meio: export.
+- Contas habilitadas, ativadas, reativadas ou evadidas no último dia atualizado: tela `Relatórios operacionais`, "Contas". Meio: export.
 - Saldo, posição e perfil de um cliente: os três relatórios acima filtrados pela conta pedida. A tela `Posição consolidada` também mostra o perfil no card. Meio: export.
 
 ## Busca de cliente
@@ -60,11 +60,11 @@ Carteira, saldo e perfil de um cliente.
 - URL: `https://hub.xpi.com.br/new/posicao-consolidada/#/<conta em base64>`. Entre pela tela `Busca de cliente`, não pela URL.
 - Conferida em: 01/12/2026.
 - Trava: no card do alto, o primeiro campo, "Cód. Cliente", é a conta aberta. Confira que é a conta pedida antes de ler qualquer coisa. O perfil do cliente é o campo "Suitability", na mesma linha: é texto e se lê do card.
-- Export: "Baixar Excel", na barra acima da lista de posições (a que começa com "Atualizado em:"). O pedido aparece na tela `Central de downloads` com a categoria "ConsolidatedPosition". Formato do arquivo não conferido: saldo e posição saem da tela `Relatórios operacionais`, não daqui nem dos números do card.
+- Export: "Baixar Excel", na barra acima da lista de posições (a que começa com "Atualizado em:"). A tela `Central de downloads` lista pedidos "Relatório de Posição Consolidada - <conta>", categoria "ConsolidatedPosition", que provavelmente vêm desse botão. Formato do arquivo não conferido: até ser, saldo e posição saem da tela `Relatórios operacionais`, não daqui nem dos números do card.
 
-Permitido: o ícone de atualizar ao lado de "Atualizado em:".
+Permitido: "Baixar Excel"; o ícone de atualizar ao lado de "Atualizado em:".
 
-Proibido: "Baixar Excel", até o formato ser conferido; "Fazer retirada", na mesma barra; o ícone de envelope (envia relatório por e-mail), o ícone de download sem texto (PDF) e "XPerformance", também na barra; os ícones "$" da coluna "Aplicar/Resgatar".
+Proibido: "Fazer retirada", na mesma barra; o ícone de envelope (envia relatório por e-mail), o ícone de download sem texto (PDF) e "XPerformance", também na barra; os ícones "$" da coluna "Aplicar/Resgatar".
 
 ## Prateleira de renda fixa
 
@@ -251,20 +251,21 @@ Proibido: "Nova contratação"; as caixas de seleção à esquerda de cada plano
 
 Relatórios em Excel da carteira de clientes do escritório: saldo, posição por ativo, perfil, captação e contas.
 
-- URL: `https://hub.xpi.com.br/new/relatorios-de-operacoes#/v2`. Pela tela `Painéis e relatórios`, card "Relatórios de Operações". O título da página é "Relatórios Operacionais".
+- URL: `https://hub.xpi.com.br/new/relatorios-de-operacoes#/v2`. Abra pela URL. O título da página é "Relatórios Operacionais".
 - Conferida em: 01/12/2026.
 - Cinco cards, cada um com "Última atualização", "Recorrência" e "Solicitar download": "Captação", "Contas", "Diversificação", "Positivador" (D-1) e "Saldo Consolidado" (D-0).
-- "Solicitar download" abre a gaveta "Solicitação de downloads", com "Tipo de relatório", "Escritório", "Período" e "Adicionar". "Saldo Consolidado" não tem "Escritório" nem "Período": sai com a data de hoje. Nos outros, "Período" já vem com o último dia atualizado; não mude "Escritório".
-- Passo a passo: "Solicitar download" no card do relatório, "Adicionar", "Finalizar solicitação". A gaveta vira "Confirmação" ("Download automático no navegador") e o arquivo chega na pasta de downloads em segundos. Peça um relatório por vez: com vários na mesma solicitação, o navegador baixa só o primeiro, e os outros ficam na tela `Central de downloads`.
-- Todo arquivo é `.xlsx` com uma aba e cabeçalho na linha 1, e traz o escritório inteiro: o script filtra pela coluna "Assessor" ou pela conta pedida. Os acentos vêm quebrados no próprio arquivo, no cabeçalho e nos valores ("NÃO INFORMADO" chega com um caractere estranho no lugar do "Ã"): o script acha a coluna pela posição ou pelo nome sem acento.
+- "Solicitar download" abre a gaveta "Solicitação de downloads", com "Tipo de relatório", "Escritório", "Período" e "Adicionar". "Saldo Consolidado" não tem "Escritório" nem "Período": a linha adicionada mostra a data de hoje, com um ícone de alerta não conferido. Nos outros, "Período" já vem com o último dia atualizado; não mude "Período" nem "Escritório" (o seletor de data não foi conferido).
+- Passo a passo: "Solicitar download" no card do relatório, "Adicionar", "Finalizar solicitação". A gaveta vira "Confirmação" ("Download automático no navegador") e o arquivo chega na pasta de downloads (conferido com "Captação", que chegou em segundos). Peça um relatório por vez: com vários na mesma solicitação, o navegador baixa só o primeiro, e os outros ficam na tela `Central de downloads`.
+- Todo arquivo é `.xlsx` com uma aba e cabeçalho na linha 1, e traz o escritório inteiro: o script filtra pela coluna "Assessor" ou pela conta pedida.
+- O dado é de uma data só: o "Ref.DD.MM.AA" do nome do arquivo (no "Saldo Consolidado", o dia do pedido). Cite essa data junto com o número. Os acentos vêm quebrados no próprio arquivo, no cabeçalho e nos valores ("NÃO INFORMADO" chega com um caractere estranho no lugar do "Ã"): o script acha a coluna pela posição ou pelo nome sem acento.
 
 Pedidos (o arquivo e as colunas que cada um usa):
 
-- Saldo em conta: "Saldo Consolidado", arquivo `Codigo_<usuário>_RelatorioSaldoConsolidado_AAAAMM.xlsx`, uma linha por conta. Colunas "Conta", "Cliente" (código e nome no mesmo campo), "Assessor", "D0", "D+1", "D+2", "D+3", "Total". Meio: export.
+- Saldo em conta: "Saldo Consolidado", arquivo `Codigo_<usuário>_RelatorioSaldoConsolidado_AAAAMM.xlsx`, uma linha por conta. Colunas "Conta", "Cliente" (texto com o nome), "Assessor", "D0", "D+1", "D+2", "D+3", "Total". Meio: export.
 - Posição por ativo: "Diversificação", arquivo `diversificacao - <escritório> - Ref.DD.MM.AA.xlsx`, uma linha por cliente e ativo. Colunas "Assessor", "Cliente", "Produto", "Sub Produto", "CNPJ Fundo", "Fator de Risco" (Pós-Fixado, Pré-Fixado, Inflação, Multimercados, Alternativos, Fundos Listados, Renda Variável e as globais), "Ativo", "Emissor", "Data de Vencimento", "Quantidade", "NET". Meio: export.
-- Perfil e números do mês por cliente: "Positivador", arquivo `positivador - <escritório> - Ref.DD.MM.AA.xlsx`, uma linha por cliente. Colunas "Assessor", "Cliente", "Segmento", "Suitability", "Status", "Data de Nascimento", "Net Em M", net por classe ("Renda Fixa", "Fundos", "Renda Variável", "Previdência" e outras), captação ("Captação Bruta em M", "Resgate em M", "Captação Líquida em M") e receita do mês. Meio: export.
-- Movimentos de dinheiro: "Captação", arquivo `captacao - <escritório> - Ref.DD.MM.AA.xlsx`, uma linha por movimento. Colunas "Assessor", "Cód do Cliente", "Tipo de Captação" (TED, RF, CEX), "Captação" (negativa na saída), "Segmentação Cliente", "Data". Meio: export.
-- Eventos de conta: "Contas", arquivo `contas - <escritório> - Ref.DD.MM.AA.xlsx`. Colunas "Conta", "Assessor", "Faixa PLD", "Tipo" (Habilitacao, Ativacao, Reativacao, Evasao), "Conta Ativada", "Data". Meio: export.
+- Perfil e números do mês por cliente: "Positivador", arquivo `positivador - <escritório> - Ref.DD.MM.AA.xlsx`, uma linha por cliente, com alguns clientes repetidos (causa não conferida). Colunas "Assessor", "Cliente", "Segmento", "Suitability", "Status", "Data de Nascimento", "Net Em M", net por classe ("Renda Fixa", "Fundos", "Renda Variável", "Previdência" e outras), captação ("Captação Bruta em M", "Resgate em M", "Captação Líquida em M") e receita do mês. Meio: export.
+- Movimentos de dinheiro: "Captação", arquivo `captacao - <escritório> - Ref.DD.MM.AA.xlsx`, uma linha por movimento. Colunas "Assessor", "Cód do Cliente", "Tipo de Captação" (TED, RF e CEX no dia conferido), "Captação" (negativa na saída), "Segmentação Cliente", "Data". Meio: export.
+- Eventos de conta: "Contas", arquivo `contas - <escritório> - Ref.DD.MM.AA.xlsx`. Colunas "Conta", "Assessor", "Faixa PLD", "Tipo" (Habilitacao, Ativacao, Reativacao e Evasao no dia conferido), "Conta Ativada", "Data". Meio: export.
 
 Permitido: "Solicitar download"; "Tipo de relatório"; "Adicionar"; a lixeira de uma linha adicionada; "Finalizar solicitação"; "Voltar"; "Ir para a central de downloads"; "FAQ".
 
@@ -288,16 +289,16 @@ Catálogo de painéis gerenciais do escritório (captação, receita, produtos, 
 
 - URL: `https://hub.xpi.com.br/new/relatorios/#/`. Pelo menu lateral: "Gestão" › "Painéis e Relatórios".
 - Conferida em: 01/12/2026.
-- 33 cards, cada um com nome, categoria, descrição e "Acessar", que abre o painel numa aba nova. Busca "Digite sua busca" e categorias "Gestão de Resultados", "Produtos", "Gestão da Rotina" e "Incentivos". Paginação no pé, com "Registros Visualizados".
-- Quase todo painel é Power BI: abas de página no rodapé do painel ou botões no topo, filtros no alto e a data do dado no cabeçalho ("Atualização: D-1", "Última atualização dos dados"). Há painel com dado de meses atrás: cite a data junto com o que disser.
-- Painéis abertos:
+- 33 cards, cada um com nome, categoria, descrição e "Acessar", que abre o painel numa aba nova. Os painéis mostram tabelas por conta do escritório inteiro: o bot não os abre (veja "Proibido"); o que eles oferecem está escrito abaixo. Busca "Digite sua busca" e categorias "Gestão de Resultados", "Produtos", "Gestão da Rotina" e "Incentivos". Paginação no pé, com "Registros Visualizados".
+- Quase todo painel é Power BI: abas de página no rodapé do painel ou botões no topo, filtros no alto e a data do dado no cabeçalho ("Atualização: D-1", "Última atualização dos dados"). Há painel com dado de meses atrás.
+- Painéis abertos na conferência:
   - "Renda Fixa": abas "Sumário", "Fluxo", "Custódia", "Rentabilidade Custódia", "Concentração Risco", "Ágios", "Compromissadas", "Agenda de Eventos" (juros e vencimentos previstos por conta), "[Beta] Mercado CP Sec" (crédito privado no secundário institucional), "Curvas Futuras" (curva DI e juro real).
   - "Fundos de Investimento": botões "Home", "Custódia", "Captação", "Base Custódia", "Base Captação", "Chamada de Capital", "Radar Fundos Fechados" (lâmina de um fundo fechado, com links do regulamento e do relatório gerencial).
   - "Renda Variável": abas "Sumário", "Selo Referência RV Assessorado", "Corretagem", "Custódia", "Outras Receitas", "Carteira Recomendada", "Controle de Garantias", "Custódia Remunerada".
   - "Balcão de Fundos": notas de adesão do assessor a cetipados e listados. Não mostra estoque de fundo: estoque está na tela `Prateleira do secundário`.
 
-Pedidos: o que um painel mostra: o nome e a descrição do card e as abas do painel. Meio: menu. Número de painel: sem meio. O "Exportar dados" do Power BI baixa um `.xlsx` protegido que só o Excel com a conta corporativa abre, e o script não lê.
+Pedidos: o que um painel mostra: o nome e a descrição do card e, nos quatro acima, as abas. Meio: menu. Número de painel: sem meio. O "Exportar dados" do Power BI baixa um `.xlsx` protegido que só o Excel com a conta corporativa abre, e o script não lê.
 
-Permitido: a busca; as categorias; a paginação; "Acessar"; as abas e os botões de página de um painel.
+Permitido: a busca; as categorias; a paginação.
 
-Proibido: o ícone "..." de cada gráfico ou tabela do painel, que abre "Exportar dados".
+Proibido: "Acessar".
