@@ -45,7 +45,7 @@ Regras que valem em toda tela:
 - Botões "Classificação" e "Tributação": abrem os modais "Filtrar por classificação" e "Filtrar por tributação". Dentro deles, os botões de opção, "Limpar", o "Aplicar" amarelo do rodapé do modal e o "×".
 - "Limpar" ao lado do "Filtro".
 - "Atualizar".
-- "Exportar": gera download da tabela da aba aberta. Formato não conferido.
+- "Exportar": baixa `mercado-secundario-DD-MM-AAAA.xlsx`, com a aba de planilha "Fundos" e uma linha por fundo da aba aberta da tela (export da aba "Cetipados" conferido). O cabeçalho vem com os nomes internos dos campos, não com o texto da tela: `fundName`, `minimalInitialInvestment`, `unityPrice`, `stockOfTreasuryQuotas`, `secondaryPurchaseDiscount`, `stockOfPeerToPeerQuotas`, `peerToPeerBuyDiscount`, `profitability12Gross`, `dividendYield12`, `riskGenius`. Os números vêm como texto no formato brasileiro (`1.363.203,92`), menos `profitability12Gross`, que usa ponto. O deságio vem com o sinal trocado em relação à tela: a tela mostra `-15,25%` e o arquivo traz `15,25`. O arquivo não traz CNPJ nem data da cota.
 - Seta de expandir na ponta direita da linha, e as abas "Início", "12M", "24M" e "36M" do gráfico do detalhe.
 - Setas do carrossel de "Destaques".
 
@@ -83,7 +83,7 @@ Regras que valem em toda tela:
 - Caixa "Buscar ativo": digitar o nome do emissor ou do título.
 - Botões "Primário" e "Secundário" (em "Emissão Bancária"), "Plataforma" e "Resgate Trabalhado" (em "Crédito Privado"), e os botões de "Indexador:" (em "Destaques").
 - Botão "Filtro": abre o modal "Filtrar lista". As seções mudam com a aba; em "Emissão Bancária" são "Categorias", "Tipo de mercado", "Indexador", "Aplicação mínima (R$)", "Carência", "Vencimento", "Imposto de renda", "Investidor" e "Rating". Dentro dele, os botões de opção, o campo de data de "Vencimento", "Limpar", "VER RESULTADOS" e o "×".
-- Ícone de download à direita da linha de controles: é o "Exportar" da tabela da aba aberta. Formato não conferido.
+- Ícone de download à direita da linha de controles: é o "Exportar". Baixa `produtos-renda-fixa-<aba>.xlsx` (em "Emissão Bancária", `produtos-renda-fixa-emissao-bancaria.xlsx`), com a aba de planilha "Resultado" e uma linha por ativo da aba aberta: o total de linhas bate com o "<N> Ativos" da tela. Cabeçalho: "Ativo", "Ticker", "Instrumento", "Indexador", "Juros", "Primeira Data de Juros", "Amortização", "Primeira Data de Amortização", "Isento", "Rating", "Risco", "Vencimento", "Tax.Mín", "Tax.Máx", uma coluna "Tax.Máx - <segmento>" para "Digital", "Exclusive", "Signature", "Unique" e "Private", "ROA E. Aprox.", "GrossUp Tax.Mín", "GrossUp Tax.Máx", as mesmas cinco "GrossUp Tax.Máx - <segmento>", "Taxa de Emissão", "Data de Emissão", "Público", "GrossDown Tax.Mín", "GrossDown Tax.Máx", "Carência", "Qtd Mín.". As taxas vêm como texto (`IPC-A + 7,27%`) e o "Vencimento" vem como data. O arquivo não traz "PU" nem "Qtd. Disp.": esses dois só existem na tela. Conferido em "Emissão Bancária"; nas outras abas, não.
 - Ícone de recarregar à direita da linha de controles.
 - Seta de expandir na ponta direita da linha.
 - "Tamanho da Página" e setas de página, em "Destaques".
@@ -91,6 +91,7 @@ Regras que valem em toda tela:
 ### Controles proibidos
 
 - Ícone "$" com seta em cada linha ("Investir").
+- "Criar compra trabalhada", que a página guarda escondido junto dos botões de mercado e pode aparecer conforme o filtro.
 - Caixa "Pesquisar cliente": põe um cliente na tela. Cliente só se abre pela tela "Busca de cliente", depois da trava de conta.
 - Botão "Segmento" e ícone de colunas: mudam a configuração da tela.
 - Menu do topo além de "PRODUTOS" ("FERRAMENTAS", "POSIÇÕES", "ACOMPANHAMENTO", "MERCADO", "SWAP", "COE", "COMPROMISSADAS", "CENTRAL DE CRÉDITO PRIVADO"): fora deste mapa.
