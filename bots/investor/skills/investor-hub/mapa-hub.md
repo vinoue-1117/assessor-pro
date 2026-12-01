@@ -2,7 +2,7 @@
 
 Telas do Hub XP (`https://hub.xpi.com.br`) que o bot investor abre. Cada seção `## <tela>` é uma tela, e nenhuma outra seção usa `##`. Quando o Hub mudar de layout, corrija aqui.
 
-Skill do investor cita tela na forma tela `<nome da seção>`, com o nome entre crases, como em tela `Prateleira de renda fixa`. O `check.py` recusa nome citado assim que não seja uma seção deste arquivo.
+Skill do investor cita tela pela palavra "tela" seguida do nome da seção entre crases, como em tela `Prateleira de renda fixa`. O `check.py` recusa nome citado assim que não seja uma seção deste arquivo.
 
 Os campos estão descritos pelo texto que a tela mostra e pela posição. O que está entre aspas é o texto exato na tela.
 
