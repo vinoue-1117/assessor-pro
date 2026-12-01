@@ -14,9 +14,11 @@ Regras de toda página:
 
 Como cada pedido é atendido (o "Meio" de cada pedido):
 
-- **export**: o bot clica no botão de exportar da página e passa o arquivo ao script. Número sai só daqui.
+- **export**: o bot clica no botão de exportar da página e passa o arquivo baixado (`.xlsx`) ao script que lê o export. O mapa diz o botão, o nome do arquivo quando conferido e as colunas que o pedido usa. Número sai só daqui.
 - **menu**: o bot lê os nomes de menu, abas e botões para dizer o que a página oferece. Não sai número.
-- **sem meio**: a página mostra o dado, mas não tem export. O bot diz que o dado está na página e não lê o número da tela.
+- **sem meio**: a página não tem export. O bot pode citar o que é texto na tabela (nome, tipo, estratégia, situação), mas nenhum número (taxa, prazo, valor, data). Pedido que depende de número ("taxa abaixo de 1%", "vence em 2027") recebe a resposta de que o dado está na página e o bot não o lê dali.
+
+Pedido que não está na lista abaixo: diga ao assessor que o mapa não cobre e não navegue fora dele.
 
 Pedidos que o mapa cobre:
 
@@ -31,7 +33,7 @@ Pedidos que o mapa cobre:
 - Carteiras administradas disponíveis: tela `Carteiras administradas`. Meio: export.
 - Planos de previdência disponíveis: tela `Previdência`. Meio: sem meio.
 - O que dá para fazer numa página (Investimento Global, Renda Variável, qualquer outra): a seção da página. Meio: menu.
-- Saldo, posição e perfil de um cliente: tela `Busca de cliente` e depois tela `Posição consolidada`. Meio: export.
+- Saldo, posição e perfil de um cliente: tela `Busca de cliente` e depois tela `Posição consolidada`. Meio: export para saldo e posição; o perfil é texto do card.
 
 ## Busca de cliente
 
@@ -51,8 +53,8 @@ Carteira, saldo e perfil de um cliente.
 
 - URL: `https://hub.xpi.com.br/new/posicao-consolidada/#/<conta em base64>`. Entre pela tela `Busca de cliente`, não pela URL.
 - Conferida em: 01/12/2026.
-- Trava: no card do alto, o primeiro campo, "Cód. Cliente", é a conta aberta. Confira que é a conta pedida antes de ler qualquer coisa. O perfil do cliente é o campo "Suitability", na mesma linha.
-- Export: "Baixar Excel", na barra acima da lista de posições (a que começa com "Atualizado em:"). Formato do arquivo não conferido.
+- Trava: no card do alto, o primeiro campo, "Cód. Cliente", é a conta aberta. Confira que é a conta pedida antes de ler qualquer coisa. O perfil do cliente é o campo "Suitability", na mesma linha: é texto e se lê do card.
+- Export: "Baixar Excel", na barra acima da lista de posições (a que começa com "Atualizado em:"). Saldo e posição saem dele, não dos números do card. Formato do arquivo não conferido: até ser, saldo e posição não têm meio.
 
 Permitido: "Baixar Excel"; o ícone de atualizar ao lado de "Atualizado em:".
 
@@ -75,9 +77,9 @@ Títulos de renda fixa à venda: bancários, crédito privado, públicos e ofert
 
 Pedidos:
 
-- Principais taxas: aba "Destaques", ícone de download (o do meio dos três à direita de "Indexador:"). O arquivo traz todos os ativos, não só as linhas da tela, com a coluna "Vértice" (o prazo, como "1 ano"). Meio: export.
-- Títulos de um tipo: a aba do tipo e o ícone de download (o do meio dos três à direita de "Buscar ativo"). O arquivo traz a aba aberta. Meio: export.
-- Ofertas públicas: aba "Ofertas Públicas". Não tem export. Meio: sem meio.
+- Principais taxas: aba "Destaques", ícone de download (o do meio dos três à direita de "Indexador:"). Baixa `produtos-renda-fixa-melhores-taxas.xlsx`, com todos os ativos, não só as linhas da tela. Principal é a maior "Tax.Máx" de cada par "Indexador" e "Vértice" (o prazo, como "1 ano"). Meio: export.
+- Títulos de um tipo: a aba do tipo e o ícone de download (o do meio dos três à direita de "Buscar ativo"). Baixa `produtos-renda-fixa-<aba>.xlsx` com a aba aberta; colunas "Ativo", "Indexador", "Vencimento", "Tax.Mín", "Tax.Máx", "Rating", "Isento", "Público", "Qtd Mín." e outras. Não traz "PU" nem "Qtd. Disp.". Conferido em "Emissão Bancária". Meio: export.
+- Ofertas públicas ativas: aba "Ofertas Públicas", tabela "Ofertas disponíveis" (a de cima). Não tem export. Meio: sem meio: o bot cita o nome de cada oferta e o "Tipo de investidor".
 
 Permitido: as abas conferidas; o ícone de download; o ícone de recarregar (setas em círculo), o último dos três; os botões de "Indexador:" em "Destaques".
 
@@ -118,7 +120,7 @@ Cotas de fundos fechados (FII, FIAgro, FIDC, FIP, FI-Infra) à venda no mercado 
 - Conferida em: 01/12/2026.
 - Abas do bloco "Todos os fundos": "Cetipados", "Portfólio Renda+", "Alternativos", "Revolvência" e "Todos". Cada fundo tem duas fontes de oferta: estoque XP e estoque de clientes que puseram cotas à venda.
 
-Pedidos: fundos com estoque: aba da família e "Exportar", à direita da linha da caixa "Buscar por fundo". O arquivo traz a aba aberta. Um fundo tem estoque quando `stockOfTreasuryQuotas` (estoque XP) ou `stockOfPeerToPeerQuotas` (estoque de clientes) é maior que zero; o deságio vem com o sinal trocado em relação à tela. Na tela, o botão "Avise-me" no lugar de "Comprar" marca estoque zerado. Meio: export.
+Pedidos: fundos com estoque: aba da família e "Exportar", à direita da linha da caixa "Buscar por fundo". Baixa `mercado-secundario-DD-MM-AAAA.xlsx` com a aba aberta; as colunas têm nomes internos em inglês (`fundName` é o nome do fundo). Um fundo tem estoque quando `stockOfTreasuryQuotas` (estoque XP) ou `stockOfPeerToPeerQuotas` (estoque de clientes) é maior que zero; o deságio vem com o sinal trocado em relação à tela. Na tela, o botão "Avise-me" no lugar de "Comprar" marca estoque zerado. Meio: export.
 
 Permitido: as cinco abas; "Exportar"; "Atualizar".
 
@@ -163,11 +165,11 @@ Produtos internacionais e a operação offshore dos clientes.
 - Menu do topo, com o que cada item oferece:
   - "Prateleira": Renda Variável - Equity (ações globais, Nasdaq, NYSE), Renda fixa - Bonds, Renda fixa - Tesouro (Treasuries), Renda fixa - CDs, Fundos de Investimento (gestoras americanas), Notas estruturadas, UCITS ETFs. Cada item abre uma página própria, não conferida.
   - "Conteúdos e Dúvidas": Entenda o IR (declaração de ativos internacionais), Dúvidas, Expert.
-  - "Dashboard" (esta página), "Clientes", "Câmbio", "Portabilidade", "Operações", "Relatórios": dados de clientes do assessor, fora do mapa. O "Dashboard" lista contas com pendência.
+  - "Dashboard" (esta página), "Clientes", "Câmbio", "Portabilidade", "Operações", "Relatórios": dados de clientes do assessor, fora do mapa. A página abre no "Dashboard", que lista contas de clientes com pendência: não leia, vá direto ao menu do topo.
 
-Pedidos: o que dá para fazer no investimento global: os itens acima. Meio: menu.
+Pedidos: o que dá para fazer no investimento global: os itens acima, já escritos aqui; o bot nem precisa abrir a página. Meio: menu.
 
-Permitido: abrir "Prateleira" e "Conteúdos e Dúvidas" para ler os itens.
+Permitido: abrir os menus "Prateleira" e "Conteúdos e Dúvidas" para ler os itens. Não clique nos itens de dentro: as páginas deles não foram conferidas.
 
 ## XP US
 
@@ -184,7 +186,7 @@ Certificados de operações estruturadas à venda.
 - Menu do topo: "PRATELEIRA" (esta página); "POSIÇÕES", "ORDENS", "DASHBOARD", "SECUNDÁRIO" e "CRÉDITO", fora do mapa.
 - Cards de destaque no alto e uma tabela com descrição, estratégia, classe, prazo, risco, resgate antecipado e ROA. Botões "Primário" e "Secundário" acima da tabela.
 
-Pedidos: COE disponíveis: a tabela. Não tem export. Meio: sem meio.
+Pedidos: COE disponíveis ou de uma estratégia: a tabela, colunas "Ativos", "Descrição" e "Estratégia". Não tem export. Meio: sem meio: o bot cita nome e estratégia, sem prazo, ROA nem taxa.
 
 Permitido: "Primário" e "Secundário".
 
@@ -233,7 +235,7 @@ Planos de previdência à venda.
 - Abas: "LISTA DE FUNDOS" (esta); "ACOMPANHAMENTO DE MOVIMENTAÇÕES", "POSIÇÃO DOS CLIENTES" e "RESGATE", fora do mapa. No alto à direita, "Simulador de PGBL" e "Guia de Prev", não conferidos.
 - "PLANOS DISPONÍVEIS DE PREVIDÊNCIA": plano, aplicação mínima, taxa de administração, ROA, risco e rentabilidade (mês, ano, 12 meses).
 
-Pedidos: planos disponíveis: a tabela. Não tem export. Meio: sem meio.
+Pedidos: planos disponíveis: a tabela, coluna "Nome do Plano" (com a categoria embaixo). Não tem export. Meio: sem meio: o bot cita nome e categoria; filtro por taxa ou rentabilidade não sai.
 
 Permitido: nada além de ler a página.
 
