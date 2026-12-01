@@ -8,7 +8,7 @@ Regras de toda página:
 
 - Clique só no que a página lista em "Permitido". O resto não se clica, mesmo que pareça inofensivo. "Proibido" nomeia só o que se confunde com controle permitido ou não tem texto na tela.
 - Nunca clique em "Comprar", "Investir", "Investir em lote", "Aplicar", "Resgatar", "Reservar", "Solicitar", "Enviar ordem", "Nova contratação", "Avise-me", "Boletar", "Confirmar", "Enviar", "Assinar", no menu "Ordens" do topo, em ícone "$" com seta nem em estrela (ela favorita). Exceção: "Solicitar download" e "Finalizar solicitação" na tela `Relatórios operacionais`, que pedem relatório, não ordem.
-- Página que lista clientes do assessor (posições, movimentações, extratos, pendências) fica fora do mapa. Cliente só se abre pela tela `Busca de cliente`. Dado da carteira inteira sai só dos arquivos da tela `Relatórios operacionais`, lidos pelo script, nunca da tela.
+- Página que lista clientes do assessor (posições, movimentações, extratos, pendências) fica fora do mapa. Cliente só se abre pela tela `Busca de cliente`. Dado da carteira inteira sai só dos arquivos da tela `Relatórios operacionais`, lidos pelo script, nunca da tela. Painel aberto pela tela `Painéis e relatórios` mostra contas de clientes: dele o bot lê só abas e títulos.
 - Aviso que cobre a página ao abrir: feche no "×". Não marque "Não aparecer novamente".
 - Tela de login: pare e peça ao assessor que entre. Nunca digite senha, token nem código.
 
@@ -291,7 +291,7 @@ Catálogo de painéis gerenciais do escritório (captação, receita, produtos, 
 
 - URL: `https://hub.xpi.com.br/new/relatorios/#/`. Pelo menu lateral: "Gestão" › "Painéis e Relatórios".
 - Conferida em: 01/12/2026.
-- 33 cards, cada um com nome, categoria, descrição e "Acessar", que abre o painel numa aba nova. Os painéis mostram tabelas por conta do escritório inteiro: o bot não os abre (veja "Proibido"); o que eles oferecem está escrito abaixo. Busca "Digite sua busca" e categorias "Gestão de Resultados", "Produtos", "Gestão da Rotina" e "Incentivos". Paginação no pé, com "Registros Visualizados".
+- 33 cards, cada um com nome, categoria, descrição e "Acessar", que abre o painel numa aba nova. O bot pode abrir um painel para ler as abas, os botões de página e os títulos. Os painéis mostram tabelas por conta do escritório inteiro: o bot não lê essas tabelas. Feche a aba do painel ao terminar. Busca "Digite sua busca" e categorias "Gestão de Resultados", "Produtos", "Gestão da Rotina" e "Incentivos". Paginação no pé, com "Registros Visualizados".
 - Quase todo painel é Power BI: abas de página no rodapé do painel ou botões no topo, filtros no alto e a data do dado no cabeçalho ("Atualização: D-1", "Última atualização dos dados"). Há painel com dado de meses atrás.
 - Painéis abertos na conferência:
   - "Renda Fixa": abas "Sumário", "Fluxo", "Custódia", "Rentabilidade Custódia", "Concentração Risco", "Ágios", "Compromissadas", "Agenda de Eventos" (juros e vencimentos previstos por conta), "[Beta] Mercado CP Sec" (crédito privado no secundário institucional), "Curvas Futuras" (curva DI e juro real).
@@ -299,8 +299,8 @@ Catálogo de painéis gerenciais do escritório (captação, receita, produtos, 
   - "Renda Variável": abas "Sumário", "Selo Referência RV Assessorado", "Corretagem", "Custódia", "Outras Receitas", "Carteira Recomendada", "Controle de Garantias", "Custódia Remunerada".
   - "Balcão de Fundos": notas de adesão do assessor a cetipados e listados. Não mostra estoque de fundo: estoque está na tela `Prateleira do secundário`.
 
-Pedidos: o que um painel mostra: o nome e a descrição do card e, nos quatro acima, as abas. Meio: menu. Número de painel: sem meio. O "Exportar dados" do Power BI baixa um `.xlsx` protegido que só o Excel com a conta corporativa abre, e o script não lê.
+Pedidos: o que um painel mostra: o nome e a descrição do card; para as abas, "Acessar" no card e a leitura do rodapé ou dos botões do topo (nos quatro acima, as abas já estão escritas). Meio: menu. Número de painel: sem meio. O "Exportar dados" do Power BI baixa um `.xlsx` protegido que só o Excel com a conta corporativa abre, e o script não lê.
 
-Permitido: a busca; as categorias; a paginação.
+Permitido: a busca; as categorias; a paginação; "Acessar"; as abas e os botões de página de um painel aberto.
 
-Proibido: "Acessar".
+Proibido: o ícone "..." de cada gráfico ou tabela do painel, que abre "Exportar dados".
