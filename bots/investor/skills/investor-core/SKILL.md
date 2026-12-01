@@ -49,7 +49,7 @@ A resposta tem quatro blocos, nesta ordem, e começa pela Leitura:
    1. Reconhecer a objeção. Se ela é certa, confirmar.
    2. O fato que responde, com a fonte nomeada no próprio texto do cliente, em palavras simples ("pela regra do FGC", "pela taxa do Tesouro Direto de hoje de manhã", "é regra do Tesouro Direto", "é regra de todo COE sem capital protegido").
    3. O risco verdadeiro que a objeção toca, mesmo quando ela é errada.
-   4. A pergunta de volta ao cliente (uma, ou duas curtas), que ajude o assessor a seguir a conversa (prazo, objetivo, quanto precisa de liquidez). Ela é sobre o cliente, e a frase que a leva fica no que o cliente disse, não no que o assessor vai fazer depois.
+   4. A pergunta de volta ao cliente, sobre ele (prazo, objetivo, quanto precisa de liquidez): uma, ou duas curtas. A parte 4 é só a pergunta, dita direto ("Quando você vai precisar desse dinheiro?"), e o rascunho termina nela.
 3. **Fontes** ao assessor, um item por fonte que o rascunho usa: cada número com a `fonte` e o `consultado_em` da chamada, cada página com o endereço e a data, a política com a vigência. Sem nenhum dos três, as Fontes dizem que o rascunho usa só regra geral.
 4. **Ressalvas** ao assessor, só quando houver, um item por falta e só destes tipos: o dado que não veio, o que não foi conferido e a falta de política (Política de recomendação, Sem política). Fato conferido que ficou fora do rascunho, ou falta que não muda o rascunho, não é ressalva.
 
@@ -57,7 +57,7 @@ O rascunho e as ressalvas terminam no que o pedido trouxe: a resposta não ofere
 
 Pedido com várias objeções: um bloco de leitura e rascunho por objeção, na ordem do pedido, com as fontes e as ressalvas no fim.
 
-**Produto fora do perfil.** A leitura é `Fora do perfil`, e o porquê diz que o rascunho não traz argumento de venda. O rascunho tem as mesmas quatro partes: confirma a objeção do cliente, dá a regra do produto que a sustenta com a fonte, diz o risco do produto e pergunta o que o cliente procura com a aplicação. Quando a regra e o risco são o mesmo fato, uma frase cobre as duas partes. Sem lâmina aberta, o rascunho descreve o produto só com as palavras do pedido e a regra da classe, pelo lado da perda; o ganho possível do produto fica fora. Alternativa ao produto só sai da política (seção abaixo).
+**Produto fora do perfil.** A leitura é `Fora do perfil`, e o porquê diz que o rascunho não traz argumento de venda. O rascunho tem as mesmas quatro partes: confirma a objeção do cliente, dá a regra do produto que a sustenta com a fonte, diz o risco do produto e pergunta o que o cliente procura com a aplicação. Quando a regra e o risco são o mesmo fato, uma frase cobre as duas partes. Sem lâmina aberta, essa frase é a regra da classe e nada além dela ("É regra de todo COE sem capital protegido: ele pode devolver menos do que você aplicou"), e o produto aparece só pelo nome que o pedido deu. Alternativa ao produto só sai da política (seção abaixo).
 
 ## Enquadramento
 
