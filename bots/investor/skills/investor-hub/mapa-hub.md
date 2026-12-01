@@ -16,6 +16,74 @@ Regras que valem em toda tela:
 - Modal de filtro do Hub não fecha com Esc. Feche no "×" do canto superior direito do modal.
 - O balão amarelo de chat no canto inferior direito e a aba "Fornecer feedback" na borda direita não são usados.
 
+## Busca de cliente
+
+- URL: não tem. É a caixa "Buscar cliente, código ou página" no alto de toda página do Hub, à esquerda da barra do topo, com a lupa na ponta direita.
+- Caminho pelo menu: nenhum. A barra lateral esquerda › "Clientes" tem outra caixa, "Buscar Cliente", mas o painel dela abre com as listas "Clientes favoritados" e "Últimos visualizados", que mostram nome e conta de outros clientes antes de qualquer busca. Use a caixa do topo.
+- Conferida em: 01/12/2026.
+
+### Campos
+
+- Ao clicar na caixa, abre embaixo dela um painel com "Encontre na busca" e dois botões, "Clientes" (marcado, fundo preto) e "Páginas". Abaixo, a lista "Clientes pesquisados recentes", com outros clientes já buscados, e no pé o botão "Limpar todos".
+- Depois de digitar a conta, a lista vira "Clientes encontrados": um card com um ícone de copiar à esquerda, o nome do cliente, a linha "Código: <conta>" embaixo do nome e uma estrela à direita. Abaixo do card, a linha "Saldo disp. conta inv." com o valor à direita.
+- O "Código" do card é a conta. Clicar no nome do card abre a tela `Posição consolidada` desse cliente.
+- Buscar põe o cliente em "Clientes pesquisados recentes" e em "Últimos visualizados" do assessor.
+
+### Controles permitidos
+
+- Caixa "Buscar cliente, código ou página": clicar e digitar só a conta que o assessor pediu.
+- Botão "Clientes" do painel, se estiver desmarcado.
+- Nome no card de "Clientes encontrados", só quando a linha "Código:" do card é igual à conta pedida.
+
+### Controles proibidos
+
+- Qualquer item de "Clientes pesquisados recentes", "Clientes favoritados" ou "Últimos visualizados": é cliente que o assessor não pediu nesta conversa.
+- "Limpar todos": apaga o histórico de busca do assessor.
+- Estrela do card: favorita o cliente.
+- Botão "Páginas".
+
+## Posição consolidada
+
+- URL: `https://hub.xpi.com.br/new/posicao-consolidada/#/<conta em base64>`. Entre pela tela `Busca de cliente`, não montando a URL.
+- Caminho pelo menu: tela `Busca de cliente` › nome no card de "Clientes encontrados". A página abre no primeiro item do menu do topo, "POSIÇÃO CONSOLIDADA".
+- Conferida em: 01/12/2026.
+
+### Campos
+
+- Menu do topo da página: "POSIÇÃO CONSOLIDADA", "VISÃO ATUAL DO CLIENTE", "PATRIMÔNIO", "OPEN FINANCE", "CONTA INVESTIMENTO", "TERMOS", "CARRINHO".
+- Card do cliente, no alto: o nome em maiúsculas à esquerda; à direita, o selo do segmento (fundo amarelo), um ícone de presente e a seta de recolher. Abaixo, em quatro linhas de seis campos, cada um com o rótulo em negrito em cima e o valor embaixo:
+  - "Cód. Cliente", "Telefone", "E-mail", "CPF", "Suitability", "Validade Cadastro";
+  - "Patrimônio Curva", "Patrimônio Mercado", "Visão Patrimônio", "Saldo Disponível", "Saldo Projetado", "SOW";
+  - "PL Declarado", "Tipo de Investidor", "Código Assessor", "Assessor Responsável", "Escritório", "Fee Based";
+  - "Relacionamento", "CRM", "Limite do Perfil", "Limite da Política", "Risco Atual da Carteira".
+- O "Cód. Cliente", primeiro campo da primeira linha, é a conta aberta. Confira que ele é igual à conta pedida antes de ler qualquer outro campo.
+- Faixa azul abaixo do card: "A posição consolidada traz o detalhamento de produtos de acordo com o tipo de visualização escolhida pelo cliente - curva ou mercado".
+- Quatro cards em linha: "CONTA DIGITAL", "CARTÃO XP", "SEGUROS", "CRÉDITO", cada um com um link "Ir para ..." no canto.
+- Bloco de abas "CARTEIRA NACIONAL", "CARTEIRA INTERNACIONAL", "ADERÊNCIA CARTEIRA NACIONAL". Em "CARTEIRA NACIONAL": à esquerda, "Investimentos Nacionais", com os botões "Classe" e "Produto", o anel com "Patrimônio Total Nacional" e a lista de classes com o percentual; à direita, "Rentabilidade da Carteira", com o gráfico e "Rendimento", "Rentabilidade" e "Rentabilidade CDI". No pé, os links "Ir para Carrinho de Investimentos" e "Visualizar Evolução completa".
+- Barra acima da lista de posições, da esquerda para a direita: "Atualizado em: <data e hora>", ícone de atualizar, "Fazer retirada", a caixa de data (abre em "Atual", com um mês por opção para trás), ícone de envelope ("Enviar relatório por e-mail"), ícone de download ("Download Pdf"), "Baixar Excel" e o botão amarelo "XPerformance".
+- Lista de posições: uma linha por classe, com o anel do percentual à esquerda, o nome da classe, "Posição" e o valor à direita, e a seta de expandir na ponta. A última linha é "Saldo projetado"; a seta ao lado do valor de "Saldo Projetado" no card desce até ela.
+- Classe expandida: o link "Ir para <classe>" embaixo do nome, e um bloco por subclasse, com anel e nome. Em "Fundos de investimento", as colunas de cada subclasse são "Ativo", "Data cota", "Valor cota", "Qtd. cotas", "Em cotização", "Posição", "Valor líquido" e "Aplicar/Resgatar"; nas outras classes, não conferidas. "Saldo projetado" expandida tem as colunas "Ativo" e "Posição", com as linhas "Saldo Disponível", "Garantia", "Resgate de fundo pendente", "Resgate de clube pendente", "Termos a vencer", "Utilização de conta margem", "Lançamentos futuros", "D + 1", "D + 2", "D + 3" (cada uma com a data) e "D > 3".
+
+### Controles permitidos
+
+- Seta de recolher do card do cliente.
+- Abas "CARTEIRA NACIONAL", "CARTEIRA INTERNACIONAL" e "ADERÊNCIA CARTEIRA NACIONAL".
+- Botões "Classe" e "Produto" de "Investimentos Nacionais".
+- Ícone de atualizar ao lado de "Atualizado em:".
+- Caixa de data, para trocar "Atual" por um mês.
+- Seta de expandir na ponta de cada linha de classe e de cada ativo, e a seta ao lado do valor de "Saldo Projetado".
+- "Baixar Excel": é o "Exportar" desta tela. Formato não conferido: o clique foi bloqueado na conferência.
+
+### Controles proibidos
+
+- "Fazer retirada".
+- Ícones da coluna "Aplicar/Resgatar" (o "$" com seta para cima e para a direita, e a seta para baixo e para a esquerda com "$").
+- Ícone de envelope ("Enviar relatório por e-mail").
+- Ícone de download ("Download Pdf") e "XPerformance": geram documento que não é o export da tabela.
+- Ícones de copiar ao lado de "Cód. Cliente", "Telefone", "E-mail" e "CPF".
+- Links "Ir para ...", "Ver perfil no CRM", o ícone ao lado de "Limite da Política", "Ir para Carrinho de Investimentos", "Visualizar Evolução completa", "Ver tutorial" e o ícone de presente do card.
+- Menu do topo além de "POSIÇÃO CONSOLIDADA": fora deste mapa.
+
 ## Prateleira do secundário
 
 - URL: `https://hub.xpi.com.br/new/fundos-de-investimento#/secundario/prateleira`.
