@@ -1,0 +1,97 @@
+# Mapa do Hub
+
+Telas do Hub XP (`https://hub.xpi.com.br`) que o bot investor abre. Cada seção `## <tela>` é uma tela, e nenhuma outra seção usa `##`. Quando o Hub mudar de layout, corrija aqui.
+
+Skill do investor cita tela na forma tela `<nome da seção>`, com o nome entre crases, como em tela `Prateleira de renda fixa`. O `check.py` recusa nome citado assim que não seja uma seção deste arquivo.
+
+Os campos estão descritos pelo texto que a tela mostra e pela posição. O que está entre aspas é o texto exato na tela.
+
+Regras que valem em toda tela:
+
+- O Hub é só para leitura. Clique só no que a seção da tela lista em "Controles permitidos". O que não está na lista não se clica, mesmo que pareça inofensivo.
+- Nunca clique em "Comprar", "Investir", "Avise-me", "Aplicar" fora de painel de filtro, "Resgatar", "Boletar", "Confirmar", "Enviar" ou "Assinar", nem no menu "Ordens" do topo.
+- Nunca clique na estrela ao lado de um item de menu ou de um cliente: ela favorita e muda a configuração do assessor.
+- Tela de login aparecendo: pare e peça ao assessor que entre. Nunca digite senha, token nem código.
+- Número que vai para a resposta sai de script sobre o arquivo exportado, nunca do texto lido na tela.
+- Modal de filtro do Hub não fecha com Esc. Feche no "×" do canto superior direito do modal.
+- O balão amarelo de chat no canto inferior direito e a aba "Fornecer feedback" na borda direita não são usados.
+
+## Prateleira do secundário
+
+- URL: `https://hub.xpi.com.br/new/fundos-de-investimento#/secundario/prateleira`.
+- Caminho pelo menu: barra lateral esquerda › "Investimento" › "Fundos de Investimento" (grupo FUNDOS); no menu do topo da página, "Mercado Secundário" › "Prateleira". As três abas logo abaixo do menu do topo são "Prateleira", "Posição" e "Movimentação": a prateleira é a primeira.
+- Conferida em: 01/12/2026.
+
+### Campos
+
+- Bloco "Destaques", no alto: carrossel de cards de fundos, cada um com "Preço unitário", "Deságio", "Dividend Yield (12M)" e "Rentabilidade bruta (12M)". É um subconjunto da tabela: não usar.
+- Bloco "Todos os fundos", abaixo dos destaques: abas "Cetipados", "Portfólio Renda+", "Alternativos", "Revolvência" e "Todos", nessa ordem da esquerda para a direita. Ao lado do título fica o selo "Mercado Aberto", e abaixo das abas uma frase que descreve a família.
+- Linha de controles acima da tabela, da esquerda para a direita: caixa "Buscar por fundo", botão "Filtro", "Limpar"; à direita, "Colunas", "Exportar" e "Atualizar". Na aba "Todos" não há "Filtro" nem "Limpar".
+- Linha de filtros abaixo, nas abas "Cetipados" e "Portfólio Renda+": "Estoque" com os botões "XP" e "Cliente", e depois "Classificação" e "Tributação". Na aba "Todos" só aparece "Estoque". Nas abas "Revolvência" e "Todos" há ainda a linha "Legenda" com o selo "Liquidez XP".
+- Colunas nas abas "Cetipados" e "Portfólio Renda+": "Nome do Fundo", "Qtd. mínima", "Preço unitário", "Qtd. estoque XP", "Deságio/Ágio estoque XP", "Qtd. estoque cliente", "Deságio/Ágio estoque cliente", "Rentab. bruta (12M)", "Dividend Yield (12M)", "Risco", "Ações".
+- Colunas na aba "Alternativos": "Nome do Fundo", "Qtd. mínima", "Preço unitário", "Qtd. estoque XP", "Deságio/Ágio estoque XP", "Rentab. bruta (12M)", "ROA adicional escritório", "Risco", "Ações".
+- Colunas na aba "Revolvência": "Nome do Fundo", "Aplicação mínima", "Preço unitário", "Qtd. estoque XP", "Rentab. bruta", "Dividend Yield (12M)", "Risco", "Ações".
+- Colunas na aba "Todos": "Nome do Fundo", "Qtd. mínima", "Preço unitário", "Qtd. disponível", "Deságio/Ágio compra", "Rentab. bruta (12M)", "Risco", "Ações". As duas fontes de estoque viram uma coluna só.
+- Coluna "Ações": botão amarelo "Comprar" quando há estoque, botão branco com borda "Avise-me" quando o estoque está zerado. Os dois são proibidos.
+- Seta para baixo na ponta direita de cada linha: expande o detalhe do fundo, com o nome e o tipo no alto; à esquerda, "Características", "Objetivo", "Política de gestão", "Último dividendo", "DY último dividendo", "Dividendo por cota (12M)", "Dividend yield (12M)", "Preço da cota" e "Data da cota"; à direita, o gráfico "Rentabilidade histórica" com as abas "Início", "12M", "24M" e "36M". No pé do detalhe ficam "Material para cliente", "Regulamento do fundo" e "Comprar".
+
+### Controles permitidos
+
+- Abas "Prateleira", "Posição" e "Movimentação" abaixo do menu do topo: só "Prateleira".
+- Abas "Cetipados", "Portfólio Renda+", "Alternativos", "Revolvência" e "Todos".
+- Caixa "Buscar por fundo": digitar o nome ou o código do fundo.
+- Botões "XP" e "Cliente" da linha "Estoque".
+- Botão "Filtro": abre o painel lateral "Filtrar listagem", com "Classificação", "Estoque disponível", "Isenção de Imposto de Renda (PF)" e "Tipo de investidor". Dentro desse painel, os botões de opção, "Limpar" e o botão amarelo "Aplicar" no rodapé do painel, que só aplica o filtro.
+- Botões "Classificação" e "Tributação": abrem os modais "Filtrar por classificação" e "Filtrar por tributação". Dentro deles, os botões de opção, "Limpar", o "Aplicar" amarelo do rodapé do modal e o "×".
+- "Limpar" ao lado do "Filtro".
+- "Atualizar".
+- "Exportar": gera download da tabela da aba aberta. Formato não conferido.
+- Seta de expandir na ponta direita da linha, e as abas "Início", "12M", "24M" e "36M" do gráfico do detalhe.
+- Setas do carrossel de "Destaques".
+
+### Controles proibidos
+
+- "Comprar" (nos cards de destaque, na coluna "Ações" e no pé do detalhe) e "Avise-me".
+- "Material para cliente" (no alto do bloco "Todos os fundos" e no pé do detalhe) e "Regulamento do fundo": geram download que não é o export da tabela.
+- "Colunas": abre o modal "Selecione até 10 colunas", que tem "Salvar configuração da tabela neste navegador" e "Restaurar padrão". Não mexa nas colunas.
+- Abas "Posição" e "Movimentação" do alto (no menu "Mercado Secundário", "Consulte sua posição no mercado secundário" e "Acompanhe as movimentações do mercado secundário"): fora deste mapa.
+
+## Prateleira de renda fixa
+
+- URL: `https://hub.xpi.com.br/new/renda-fixa/#/produtos/emissao-bancaria`. Cada aba tem a própria URL: `#/produtos/destaques`, `#/produtos/emissao-bancaria`, `#/produtos/credito-privado`, `#/produtos/titulos-publicos`.
+- Caminho pelo menu: barra lateral esquerda › "Investimento" › "Renda Fixa" (grupo RENDA FIXA). A página abre em "PRODUTOS", primeiro item do menu do topo, na aba "Destaques".
+- Conferida em: 01/12/2026.
+
+### Campos
+
+- Título "Produtos". Abaixo dele, à esquerda, a caixa "Pesquisar cliente"; à direita, o botão "Segmento".
+- Abas, da esquerda para a direita: "Destaques", "Emissão Bancária", "Crédito Privado", "Títulos Públicos", "Letras Fin./LIG", "Ofertas Públicas", "Tesouro Direto", "Bonds", "Treasuries", "CDs". As três últimas têm um ícone de globo.
+- Linha de controles das abas de produto ("Emissão Bancária", "Crédito Privado", "Títulos Públicos"): caixa "Buscar ativo", botão "Filtro" e, conforme a aba, botões de mercado ou origem; à direita, três ícones sem texto: colunas (dois retângulos), download (seta para baixo, é o "Exportar") e recarregar (setas em círculo).
+  - "Emissão Bancária": "Mercado:" com "Primário" e "Secundário".
+  - "Crédito Privado": "Origem:" com "Plataforma" e "Resgate Trabalhado".
+  - "Títulos Públicos": só "Filtro".
+- Linha "Legenda" abaixo: selos como "Isenção de impostos", "Emissão primária", "Liquidação a termo", "Ativos exclusivos" (linha com fundo verde), "Liquidez XP", "Investidor Qualificado", "Investidor Profissional", "Incentivadas". Cada aba mostra só os seus.
+- Colunas em "Emissão Bancária": "<N> Ativos" (o número de ativos da aba), "Vencimento", "Carência (em dias)", "Taxa Mín/Máx", "Gross Up: Mín/Máx", "PU", "Qtd. Disp.", "Rating", "ROA Escritório", "Risco".
+- Colunas em "Crédito Privado": as mesmas, com "Duration (em anos)" entre "Vencimento" e "Carência (em dias)".
+- Colunas em "Títulos Públicos": "<N> Ativos", "Vencimento", "IR", "Taxa Mín/Máx", "Gross Up: Mín/Máx", "PU", "Qtd. Disp.", "ROA Escritório", "Risco".
+- Depois de "Risco", cada linha tem o ícone "$" com seta para cima e para a direita, sem texto na tela: é o botão "Investir", proibido. Na ponta direita, a seta que expande o detalhe: "Instrumento", "PU da emissão", "Código CETIP", "Amortização", "Juros", "Data da Emissão", "Duration (em anos)", "Data de Vencimento", "Volume da emissão".
+- Aba "Destaques": bloco "Melhores taxas por vencimento", com "Filtros", "Indexador:" ("Pré-Fixado", "IPC-A", "% CDI", "CDI+") e colunas "Ativo", "Vencimento até", "Taxa Mín/Máx", "Gross Down: Mín/Máx", "P.U.", "Qtd. Disp.", "ROA Escritório". Embaixo, "Tamanho da Página" e as setas de página.
+
+### Controles permitidos
+
+- Abas "Destaques", "Emissão Bancária", "Crédito Privado" e "Títulos Públicos".
+- Caixa "Buscar ativo": digitar o nome do emissor ou do título.
+- Botões "Primário" e "Secundário" (em "Emissão Bancária"), "Plataforma" e "Resgate Trabalhado" (em "Crédito Privado"), e os botões de "Indexador:" (em "Destaques").
+- Botão "Filtro": abre o modal "Filtrar lista". As seções mudam com a aba; em "Emissão Bancária" são "Categorias", "Tipo de mercado", "Indexador", "Aplicação mínima (R$)", "Carência", "Vencimento", "Imposto de renda", "Investidor" e "Rating". Dentro dele, os botões de opção, o campo de data de "Vencimento", "Limpar", "VER RESULTADOS" e o "×".
+- Ícone de download à direita da linha de controles: é o "Exportar" da tabela da aba aberta. Formato não conferido.
+- Ícone de recarregar à direita da linha de controles.
+- Seta de expandir na ponta direita da linha.
+- "Tamanho da Página" e setas de página, em "Destaques".
+
+### Controles proibidos
+
+- Ícone "$" com seta em cada linha ("Investir").
+- Caixa "Pesquisar cliente": põe um cliente na tela. Cliente só se abre pela tela "Busca de cliente", depois da trava de conta.
+- Botão "Segmento" e ícone de colunas: mudam a configuração da tela.
+- Menu do topo além de "PRODUTOS" ("FERRAMENTAS", "POSIÇÕES", "ACOMPANHAMENTO", "MERCADO", "SWAP", "COE", "COMPROMISSADAS", "CENTRAL DE CRÉDITO PRIVADO"): fora deste mapa.
+- Abas "Letras Fin./LIG", "Ofertas Públicas", "Tesouro Direto", "Bonds", "Treasuries" e "CDs": não conferidas.
