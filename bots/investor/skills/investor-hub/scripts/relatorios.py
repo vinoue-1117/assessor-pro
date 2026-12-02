@@ -61,7 +61,7 @@ def erro(msg):
 
 
 def chave(nome):
-    """Nome de coluna sem acento: o arquivo troca a letra acentuada por caractere quebrado, entao so a e z, 0 a 9 e + contam."""
+    """Nome de coluna so com a a z, 0 a 9 e +: acento, espaco e pontuacao diferentes nao impedem achar a coluna."""
     return re.sub(r"[^a-z0-9+]", "", str(nome or "").lower())
 
 
@@ -87,7 +87,7 @@ def abrir(caminho):
         import openpyxl
     except ImportError as e:
         raise FormatoErro("openpyxl não está instalado") from e
-    # ponytail: openpyxl leva cerca de 35 s nas ~130 mil linhas da Diversificacao; leitor mais rapido (calamine) se pesar.
+    # ponytail: a Diversificacao real (~131 mil linhas) leva cerca de 15 s; leitor mais rapido (calamine) se pesar.
     return openpyxl.load_workbook(caminho, read_only=True, data_only=True)
 
 

@@ -7,7 +7,6 @@ import openpyxl
 import pytest
 
 SCRIPT = Path(__file__).resolve().parents[1] / 'skills/investor-hub/scripts/relatorios.py'
-Q = '�'  # o arquivo real traz este caractere no lugar da letra acentuada
 
 SALDO = ['Conta', 'Cliente', 'Assessor', 'D0', 'D+1', 'D+2', 'D+3', 'Total']
 DIVERSIFICACAO = [
@@ -15,9 +14,9 @@ DIVERSIFICACAO = [
     'Ativo', 'Emissor', 'Data de Vencimento', 'Quantidade', 'NET', 'Data',
 ]
 POSITIVADOR = [
-    'Assessor', 'Cliente', 'Profiss' + Q + Q + 'o', 'Segmento', 'Segmenta' + Q + Q + 'o Cliente',
-    'Suitability', 'Status', 'Net em M-1', 'Net Em M', 'Renda Fixa', 'Fundos', 'Renda Vari' + Q + 'vel',
-    'Previd' + Q + 'ncia', 'Capta' + Q + Q + 'o Bruta em M', 'Resgate em M', 'Capta' + Q + Q + 'o L' + Q + 'quida em M',
+    'Assessor', 'Cliente', 'Profissão', 'Segmento', 'Segmentação Cliente',
+    'Suitability', 'Status', 'Net em M-1', 'Net Em M', 'Renda Fixa', 'Fundos', 'Renda Variável',
+    'Previdência', 'Captação Bruta em M', 'Resgate em M', 'Captação Líquida em M',
 ]
 
 
@@ -50,14 +49,14 @@ def test_tres_relatorios_lidos_e_filtrados_por_conta(tmp_path, capsys):
         [222, 'Cliente Ficticio B', 'A1', 20, 1, 0, 0, 21],
     ])
     div = _xlsx(tmp_path / 'diversificacao - Escritorio Ficticio - Ref.31.01.99 (1).xlsx', DIVERSIFICACAO, [
-        ['A1', '111', 'Renda Fixa', 'Emiss' + Q + 'o Banc' + Q + 'ria', 'N' + Q + 'O APLIC' + Q + 'VEL', 'P' + Q + 's-Fixado',
+        ['A1', '111', 'Renda Fixa', 'Emissão Bancária', 'NÃO APLICÁVEL', 'Pós-Fixado',
          'CDB FICTICIO', 'BANCO FICTICIO', '2030-01-02', 1, 1000.0, '2099-01-31'],
         ['A1', '222', 'Fundos', 'FIDC', '00000000000000', 'Alternativos', 'FUNDO FICTICIO', '', None, 3, 300.0, '2099-01-31'],
     ])
     pos = _xlsx(tmp_path / 'positivador - Escritorio Ficticio - Ref.31.01.99.xlsx', POSITIVADOR, [
         ['A1', '111', 'X', 'Digital', 'PF', 'MODERADO', 'ATIVO', 1, 2, 1, 0, 0, 1, 5, 0, 5],
         ['A1', '111', 'X', 'Digital', 'PF', 'MODERADO', 'ATIVO', 1, 2, 1, 0, 0, 1, 5, 0, 5],
-        ['A1', '222', 'X', 'Digital', 'PF', 'N' + Q + 'O INFORMADO', 'ATIVO', 1, 2, 1, 0, 0, 1, 5, 0, 5],
+        ['A1', '222', 'X', 'Digital', 'PF', 'NÃO INFORMADO', 'ATIVO', 1, 2, 1, 0, 0, 1, 5, 0, 5],
     ])
 
     codigo, res = _rodar(capsys, saldo, '--conta', '222')
