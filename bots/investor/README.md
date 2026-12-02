@@ -43,6 +43,8 @@ A política de recomendação do escritório fica fora deste repositório: é um
 
 O bot usa o `mercado.py` do Analista v2 ([`../analista-v2/README.md`](../analista-v2/README.md#script)), sem as skills dele. A `investor-core` baixa o script da `stable` (`bots/analista-v2/skills/analista-v2-mercado/scripts/`) para um arquivo temporário e só troca `/workspace/investor/mercado.py` se o arquivo baixado tiver a linha `# mercado.py`. Se o download falhar, o número não veio, e o bot não usa a cópia do disco.
 
+O `relatorios.py` (`skills/investor-hub/scripts/`) lê um arquivo baixado dos Relatórios operacionais do Hub: Saldo Consolidado, Diversificação ou Positivador. Uso: `relatorios.py ARQUIVO.xlsx [--conta N]`. Ele reconhece o relatório pelo cabeçalho da linha 1 e acha cada coluna pelo nome reduzido a letras sem acento, números e `+`, para que diferença de acento, espaço ou pontuação no cabeçalho não impeça a leitura. A saída é JSON com `relatorio`, `data_posicao`, `lido_em`, `fonte` (`export`), `conta` quando filtrada e `linhas`. As colunas do mapa do Hub saem com o nome do mapa; as outras, com o nome que vem no arquivo. `data_posicao` vem do `Ref.DD.MM.AA` do nome do arquivo; no Saldo Consolidado, cujo nome traz só o mês, é o dia da leitura, e o campo `limitacao` diz isso. A conta é a coluna "Conta" no Saldo Consolidado e a "Cliente" nos outros dois. Relatório não reconhecido, coluna do mapa que falta ou se repete e conta que não está no arquivo saem como `{"erro": "...", "lido_em": "..."}`, com exit code diferente de zero. Depende do `openpyxl`.
+
 Workspace deste bot: `/workspace/investor/`, só com o `mercado.py`. Dado de cliente fica em `/tmp/investor-*` e é apagado no fim da tarefa.
 
 ## Testes
@@ -50,6 +52,8 @@ Workspace deste bot: `/workspace/investor/`, só com o `mercado.py`. Dado de cli
 `python -m pytest bots/investor/tests -q --import-mode=importlib`
 
 O teste confere que o comando de download da `investor-core` é o da `analista-v2-mercado`, com a pasta do workspace trocada. Se o Analista mover o script ou mudar o comando, o teste falha.
+
+Os testes do `relatorios.py` geram cada relatório no diretório temporário do pytest, com valores fictícios. Eles conferem os três relatórios lidos e filtrados por conta, e um arquivo com uma coluna a menos saindo como erro.
 
 ## Manutenção
 
