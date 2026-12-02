@@ -79,12 +79,15 @@ def test_tres_relatorios_lidos_e_filtrados_por_conta(tmp_path, capsys):
     codigo, res = _rodar(capsys, pos, '--conta', '999')
     assert codigo != 0 and 'linhas' not in res and res['lido_em']
 
+    codigo, res = _rodar(capsys, saldo)
+    assert codigo != 0 and '--conta' in res['erro'] and 'linhas' not in res
+
 
 def test_coluna_a_menos_sai_como_erro(tmp_path, capsys):
     div = _xlsx(tmp_path / 'diversificacao - Escritorio Ficticio - Ref.31.01.99.xlsx',
                 [c for c in DIVERSIFICACAO if c != 'Emissor'],
                 [['A1', '111', 'Renda Fixa', 'X', 'X', 'Alternativos', 'X', None, 1, 10.0, '2099-01-31']])
 
-    codigo, res = _rodar(capsys, div)
+    codigo, res = _rodar(capsys, div, '--conta', '111')
     assert codigo != 0
     assert 'Emissor' in res['erro'] and 'linhas' not in res

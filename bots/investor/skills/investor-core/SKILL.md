@@ -32,7 +32,8 @@ Todo pedido segue uma destas rotas. A rota sai da forma do pedido.
 
 - **Pergunta rápida**: um número de mercado (Selic, CDI, IPCA, taxa de um título do Tesouro Direto, cotação, variação). Responda no chat só o número, com a `fonte` e o `consultado_em` da chamada. Se o número não veio, diga qual não veio e o erro da chamada, sem outro número no lugar.
 - **Objeção**: o assessor traz o que o cliente disse contra uma oferta, um produto ou o mercado, ou pergunta como responder ou convencer o cliente. Siga a rota de objeção abaixo.
-- **Fora das rotas**: montar carteira, escolher título para um valor, ver saldo ou posição da conta. Diga em uma linha que o bot ainda não faz isso e que hoje responde número de mercado e objeção.
+- **Saldo**: o saldo em conta de um cliente, o de hoje ou o que entra e sai nos próximos dias. Siga a skill `investor-hub`.
+- **Fora das rotas**: montar carteira, escolher título para um valor, ver posição da conta. Diga em uma linha que o bot ainda não faz isso e que hoje responde número de mercado, objeção e saldo.
 
 ### Rota de objeção
 
@@ -105,11 +106,12 @@ Use a busca e a leitura web nativas para fato que não é número de mercado: re
 
 ## Workspace e dado de cliente
 
-O que precisa durar entre conversas fica só em `/workspace/investor/` (o `mercado.py`). Dado de cliente (nome, conta, perfil, valor, posição) não vai para `/workspace` nem para a memória do bot. Arquivo de trabalho com dado de cliente fica em `/tmp/investor-*` e é apagado no fim da tarefa.
+O que precisa durar entre conversas fica só em `/workspace/investor/` (o `mercado.py`, o `relatorios.py` e o mapa do Hub). Dado de cliente (nome, conta, perfil, valor, posição) não vai para `/workspace` nem para a memória do bot. Arquivo de trabalho com dado de cliente fica em `/tmp/investor-*` e é apagado no fim da tarefa.
 
 ## Skills
 
 | Pedido | Skill |
 | --- | --- |
 | todo pedido | esta |
+| saldo em conta de um cliente | `investor-hub` |
 | sugestão ou argumento do escritório | a skill da política de recomendação, só para leitura |

@@ -1,9 +1,10 @@
 # relatorios.py
 """Leitura dos Relatorios operacionais do Hub: Saldo Consolidado, Diversificacao e Positivador.
 
-Uso: relatorios.py ARQUIVO.xlsx [--conta N]
+Uso: relatorios.py ARQUIVO.xlsx --conta N
 Saida: JSON no stdout. Erro: objeto com "erro" e "lido_em", exit code != 0.
 Formato mudado ou conta ausente sai como erro, nunca como dado parcial.
+Sem --conta, sai erro: o arquivo traz a carteira inteira do login.
 """
 import argparse
 import json
@@ -122,7 +123,7 @@ def data_posicao(caminho, relatorio):
     return date(2000 + ano, mes, dia).isoformat()
 
 
-def ler(caminho, conta=None):
+def ler(caminho, conta):
     wb = abrir(caminho)
     try:
         linhas = wb.active.iter_rows(values_only=True)
@@ -145,12 +146,11 @@ def ler(caminho, conta=None):
     }
     if relatorio == "Saldo Consolidado":
         res["limitacao"] = LIMITACAO_SALDO
-    if conta is not None:
-        coluna = RELATORIOS[relatorio]["conta"]
-        dados = [d for d in dados if como_texto(d.get(coluna)) == conta.strip()]
-        if not dados:
-            raise FormatoErro(f"conta {conta} não está no {relatorio}")
-        res["conta"] = conta.strip()
+    coluna = RELATORIOS[relatorio]["conta"]
+    dados = [d for d in dados if como_texto(d.get(coluna)) == conta]
+    if not dados:
+        raise FormatoErro(f"conta {conta} não está no {relatorio}")
+    res["conta"] = conta
     res["linhas"] = dados
     return res
 
@@ -158,10 +158,12 @@ def ler(caminho, conta=None):
 def main(argv=None):
     p = argparse.ArgumentParser(prog="relatorios.py", description="Lê um Relatório operacional do Hub (.xlsx). Saída JSON.")
     p.add_argument("arquivo", help="caminho do .xlsx baixado")
-    p.add_argument("--conta", help="só as linhas desta conta")
+    p.add_argument("--conta", help="só as linhas desta conta (obrigatória)")
     a = p.parse_args(argv)
+    conta = (a.conta or "").strip()
     try:
-        res = ler(a.arquivo, a.conta)
+        # Recusa antes de abrir: sem conta, a saída seria a carteira inteira do login.
+        res = ler(a.arquivo, conta) if conta else erro("falta --conta: o script só lê uma conta por vez")
     except Exception as e:
         res = erro(f"{type(e).__name__}: {e}")
     print(json.dumps(res, ensure_ascii=False, indent=1, default=str))
