@@ -39,6 +39,10 @@ _Evitar_: zap, WO, assessor-zap
 Bot de análise de mercado buy-side: consulta dados de mercado, faz as contas, escreve a tese com os contras e publica a Page depois de uma passada do fact_checker. Não acessa corretora.
 _Evitar_: analista-v2-tese, Analista novo
 
+**Investor**:
+Bot sell-side de time, usado pelos assessores do escritório: ajuda o assessor a oferecer o que cabe no perfil do cliente e a responder às objeções dele, com o texto para o cliente como rascunho. Segue a política de recomendação, lê o Hub só para leitura e não manda ordem.
+_Evitar_: bot sell-side, investor-core
+
 **Assessor Pro**:
 Produto formado pelos dois bots que entregam o relatório XP performance aos clientes: o bot de relatórios e o bot de WhatsApp.
 _Evitar_: Assessor
@@ -190,6 +194,21 @@ _Evitar_: pacote, JSON de dados
 **fact_checker**:
 Subagente do Analista v2 que lê a tese uma vez e devolve a lista do que está errado: número diferente do pacote de dados, fato errado e texto incoerente com os próprios números. Não dá veredito: o Analista v2 corrige a tese e publica.
 _Evitar_: revisor, verificador
+
+### Investor
+
+**política de recomendação**:
+Documento do escritório que padroniza o que os assessores sugerem: vigência, alocação-alvo por perfil, ativos foco e parâmetros. Fica fora do repositório, como skill própria do Investor mantida pelo dono. Toda sugestão do Investor cita a vigência da política que usou.
+_Evitar_: playbook
+
+**ativo foco**:
+Ativo que a política de recomendação prioriza, com classe, perfis, tese, argumentos, riscos e validade. Tem prioridade na sugestão, mas o perfil do cliente vem antes.
+
+**mapa do Hub**:
+Arquivo da skill do Investor que entra no Hub da corretora, com uma seção por tela: endereço, campos, controles permitidos e proibidos e a data da última conferência. As skills citam cada tela pelo nome que ela tem no mapa.
+
+**trava de conta**:
+Conferência feita antes de ler uma tela de cliente no Hub: a conta na tela tem que ser a do pedido. Divergência sai sem ler.
 
 ### Avaliação
 
