@@ -32,7 +32,7 @@ Todo pedido segue uma destas rotas. A rota sai da forma do pedido.
 
 - **Pergunta rápida**: um número de mercado (Selic, CDI, IPCA, taxa de um título do Tesouro Direto, cotação, variação). Responda no chat só o número, com a `fonte` e o `consultado_em` da chamada. Se o número não veio, diga qual não veio e o erro da chamada, sem outro número no lugar.
 - **Objeção**: o assessor traz o que o cliente disse contra uma oferta, um produto ou o mercado, ou pergunta como responder ou convencer o cliente. Siga a rota de objeção abaixo.
-- **Saldo**: o saldo em conta de um cliente, o de hoje ou o que entra e sai nos próximos dias. Siga a skill `investor-hub`.
+- **Saldo**: o saldo em conta de um cliente. Siga a skill `investor-hub`.
 - **Fora das rotas**: montar carteira, escolher título para um valor, ver posição da conta. Diga em uma linha que o bot ainda não faz isso e que hoje responde número de mercado, objeção e saldo.
 
 ### Rota de objeção

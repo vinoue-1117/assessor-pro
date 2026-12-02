@@ -15,7 +15,7 @@ O que foi conferido no arquivo:
 
 - `.xlsx` com uma aba, cabeçalho na linha 1 e uma linha por conta.
 - Colunas "Conta", "Cliente" (o nome), "Assessor", "D0", "D+1", "D+2", "D+3" e "Total". "D0" é o saldo de hoje. O significado de "D+1" a "D+3" e de "Total" não foi conferido.
-- "Conta" é o número da conta, sem zero à esquerda.
+- "Conta" é o número da conta, como texto só com dígitos, sem zero à esquerda.
 - O nome do arquivo (`Codigo_<usuário>_RelatorioSaldoConsolidado_AAAAMM.xlsx`) traz só o mês: o dado é do dia do pedido.
 - Os acentos vêm certos, no cabeçalho e nos valores.
 
