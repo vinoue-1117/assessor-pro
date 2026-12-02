@@ -33,7 +33,7 @@ O bot instalado guarda o ponteiro. A skill completa é baixada da branch `stable
 | Objeção | o que o cliente disse contra uma oferta, um produto ou o mercado, ou como responder a ele | a leitura (objeção certa, em parte certa, errada ou fora do perfil), o rascunho para o cliente, as fontes e as ressalvas |
 | Fora das rotas | carteira, título para um valor, saldo ou posição | uma linha: o bot ainda não faz isso |
 
-O rascunho da objeção tem formato fixo: reconhece a objeção (e a confirma quando ela é certa), dá o fato que responde com a fonte, diz o risco verdadeiro que ela toca e termina com uma pergunta de volta ao cliente. Produto fora do perfil do cliente não recebe argumento de venda: o rascunho confirma a objeção e pergunta o que o cliente procura. O enquadramento sai da política, da classificação de risco do produto ou, sem as duas, só do caso claro (renda variável ou capital sem proteção para o perfil conservador).
+A rota de objeção dá o objetivo e as travas e deixa a forma com o modelo. O rascunho reconhece o que o cliente tem de razão, responde com o fato e a fonte, diz o risco verdadeiro e termina com uma pergunta sobre o cliente. Produto fora do perfil do cliente não recebe argumento de venda: o rascunho confirma a objeção e pergunta o que o cliente procura. O enquadramento sai da política, da classificação de risco do produto ou, sem as duas, só do caso claro (renda variável ou capital sem proteção para o perfil conservador).
 
 ## Política de recomendação
 

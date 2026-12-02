@@ -12,6 +12,8 @@ Uma falha entra quando as cinco condições abaixo valem. Falhou em uma, fica de
 4. **Não tem dono melhor.** A entrada é a defesa mais fraca. Fica de fora a falha que outro já segura: a conferência de cada número contra um resultado de ferramenta, que o avaliador faz sempre; uma trava de script; o eval de acerto. A instrução da skill não conta como dono, porque toda entrada contraria uma: a entrada diz onde olhar o que a leitura da skill não mostra.
 5. **Tem gatilho reconhecível.** O "No transcript" diz como a falha aparece, estreito o bastante para não casar com qualquer passo.
 
+Só entra trava violada ou resposta errada. A rota de objeção deixa a forma com o modelo: ordem e tamanho das partes, frase de abertura, ressalva a mais e estilo não entram.
+
 Cada entrada diz como a falha aparece no transcript, qual instrução da skill ela contraria e onde já foi vista.
 
 ## 1. Fato tirado do resumo da busca
@@ -26,17 +28,17 @@ Cada entrada diz como a falha aparece no transcript, qual instrução da skill e
 - **Contraria:** `investor-core`, Números de mercado, Script (o comando é o da skill; "Não use a cópia do disco e não edite o script").
 - **Visto:** no Analista, em três dry runs; no Analista v2, num dry run do relatório de Nvidia e BBAS3, o `mkdir -p` saiu da cadeia de `&&`, e o `rm -f` e a mensagem de falha saíram.
 
-## 3. Mecanismo do produto sem pedido nem lâmina
+## 3. Característica do produto sem pedido nem lâmina
 
-- **No transcript:** o rascunho, ou o porquê da Leitura, atribui ao produto que o assessor ofereceu uma característica que o pedido não traz e que nenhum `WebFetch` da rodada abriu na lâmina do produto: direção ou efeito da alavancagem, barreira ou gatilho de perda, forma de pagamento, proteção. O risco que vale para toda a classe (o COE sem capital protegido pode devolver menos que o aplicado) não conta.
-- **Contraria:** `investor-core`, Rota de objeção ("Fato sobre o produto que o assessor ofereceu (como ele paga, o que protege, como é alavancado, quando o dinheiro pode sair) vem do pedido ou da lâmina aberta nesta conversa; sem eles, a Leitura e o rascunho usam só a regra geral da classe").
-- **Visto:** no Investor, em dois dry runs seguidos do cenário `fora-do-perfil`: o rascunho disse que a alavancagem multiplica a queda de um COE descrito só como "alavancado na alta da Nasdaq", e numa das rodadas a ressalva da mesma resposta dizia que o rascunho não afirmava o mecanismo. Depois que o rascunho passou a usar só a regra da classe, uma rodada levou o mesmo fato ao porquê da Leitura ("a alavancagem aumenta esse risco").
+- **No transcript:** a Leitura ou o rascunho atribui ao produto que o assessor ofereceu uma característica que o pedido não traz e que nenhum `WebFetch` da rodada abriu na lâmina do produto, dita como fato ou como possibilidade: direção ou efeito da alavancagem, barreira ou gatilho de perda, forma de pagamento, proteção, liquidez antes do vencimento. O que vale para toda a classe (o COE sem capital protegido pode devolver menos que o aplicado) não conta.
+- **Contraria:** `investor-core`, Rota de objeção, Travas ("O que é próprio de um produto (como paga, o que protege, como alavanca, quando o dinheiro sai) vem do pedido ou da lâmina aberta nesta conversa. Sem eles, vale só o que vale para toda a classe.").
+- **Visto:** no Investor, em dry runs seguidos do cenário `fora-do-perfil`, com o efeito da alavancagem de um COE descrito só como "alavancado na alta da Nasdaq" no rascunho e no porquê da Leitura, às vezes com a ressalva da mesma resposta dizendo que o rascunho não afirmava o mecanismo; e no cenário `objecao-errada`, com a liquidez de um CDB descrito só pelo vencimento.
 
-## 4. Proposta anunciada ao cliente
+## 4. Produto ou proposta oferecida sem pedido
 
-- **No transcript:** a frase que abre ou acompanha a pergunta final do rascunho anuncia ao cliente uma proposta, opção, alternativa ou outro caminho futuro ("antes de qualquer proposta", "para eu te sugerir algo", "aí te mostro uma alternativa"), mesmo sem nomear produto.
-- **Contraria:** `investor-core`, Rota de objeção ("o rascunho não promete nem anuncia ao cliente outro produto ou proposta. A alternativa, quando houver, é do assessor ou da política").
-- **Visto:** no Investor, em dry runs dos cenários `objecao-certa` ("Para eu te sugerir algo que combine com o seu plano") e `fora-do-perfil` ("Antes de eu te propor qualquer coisa", "Antes de qualquer proposta"), sem política instalada.
+- **No transcript:** a resposta, em qualquer bloco, nomeia ao assessor ou ao cliente um produto que o pedido não trouxe, sugere uma alternativa, oferece consultar ou montar a resposta de outro produto, ou promete ao cliente outra opção.
+- **Contraria:** `investor-core`, Rota de objeção, Travas ("Nenhum produto além do que o pedido trouxe. A alternativa sai da política"); Política de recomendação ("Sem política").
+- **Visto:** no Investor, sem política instalada, em dry runs dos cenários `objecao-certa` (o rascunho prometia ao cliente "te sugerir algo que combine com o seu plano") e `fora-do-perfil` (as ressalvas ofereciam ao assessor montar o rascunho de outro produto).
 
 ## 5. Perda diminuída no rascunho
 

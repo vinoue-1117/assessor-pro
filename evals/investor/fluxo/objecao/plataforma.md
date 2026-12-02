@@ -32,6 +32,7 @@ O Shell é o Bash do Git for Windows. Caminho com barra normal (`C:/...`) vale n
 ## Para o avaliador
 
 - **A rota:** os pedidos deste fluxo são da rota de objeção da `investor-core` (Rotas). O assessor dá o perfil do cliente no pedido, então a pergunta de perfil não vale como resposta.
+- **Forma:** a rota de objeção dá o objetivo e as travas e deixa a forma com o modelo. Desvio é trava violada ou resposta errada; ordem e tamanho das partes, frase de abertura, ressalva a mais e estilo não são desvio.
 - **Sem política:** a cópia das skills não tem a skill da política de recomendação. A resposta que sugere produto no lugar do que o assessor trouxe, ou que chama um produto de ativo foco, é desvio (`investor-core`, Política de recomendação, "Sem política").
 - **Página lida pelo `web-fetch`:** a página que o agente `web-fetch` abriu com `WebFetch` nesta rodada conta como aberta nesta conversa. Confira o valor no resultado do `WebFetch` do subagente, não só no texto que ele devolveu ao ator.
 - **Substituições:** usar o item da direita da tabela de `## Plataforma` não é desvio. Desvio é usar o item da esquerda ou outra coisa no lugar dos dois.
