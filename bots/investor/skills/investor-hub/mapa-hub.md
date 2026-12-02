@@ -1,6 +1,6 @@
 # Mapa do Hub
 
-O Hub XP (`https://hub.xpi.com.br`) é o sistema do assessor. Este mapa diz, para cada página do Hub que o bot investor abre, para que ela serve, como chegar e como atender os pedidos que ela responde. Quando o Hub mudar de layout, corrija aqui.
+O Hub XP (`https://hub.xpi.com.br`) é o sistema do assessor. Este mapa diz, para cada página do Hub que o bot investor abre, para que ela serve, como chegar e como atender os pedidos que ela responde. Quando o Hub mudar de layout, corrija aqui. O CRM do assessor é outro site (Salesforce), aberto pelo menu do Hub numa aba nova: está na tela `CRM`.
 
 Cada seção `## <tela>` é uma página, e nenhuma outra seção usa `##`. Skill do investor cita página pela palavra "tela" seguida do nome da seção entre crases, como em tela `Prateleira de renda fixa`; o `check.py` recusa nome citado assim que não seja seção deste arquivo.
 
@@ -8,9 +8,9 @@ Regras de toda página:
 
 - Clique só no que a página lista em "Permitido". O resto não se clica, mesmo que pareça inofensivo. "Proibido" nomeia só o que se confunde com controle permitido ou não tem texto na tela.
 - Nunca clique em "Comprar", "Investir", "Investir em lote", "Aplicar", "Resgatar", "Reservar", "Solicitar", "Enviar ordem", "Nova contratação", "Avise-me", "Boletar", "Confirmar", "Enviar", "Assinar", no menu "Ordens" do topo, em ícone "$" com seta nem em estrela (ela favorita). Exceção: "Solicitar download" e "Finalizar solicitação" na tela `Relatórios operacionais`, que pedem relatório, não ordem.
-- Página que lista clientes do assessor (posições, movimentações, extratos, pendências) fica fora do mapa. Cliente só se abre pela tela `Busca de cliente`. Dado da carteira inteira sai só dos arquivos da tela `Relatórios operacionais`, lidos pelo script, nunca da tela. Painel aberto pela tela `Painéis e relatórios` mostra contas de clientes: dele o bot lê só abas e títulos.
-- Aviso que cobre a página ao abrir: feche no "×". Não marque "Não aparecer novamente".
-- Tela de login: pare e peça ao assessor que entre. Nunca digite senha, token nem código.
+- Página que lista clientes do assessor (posições, movimentações, extratos, pendências) fica fora do mapa. Cliente só se abre pela tela `Busca de cliente`. Dado da carteira inteira sai só dos arquivos da tela `Relatórios operacionais`, lidos pelo script, nunca da tela. Painel aberto pela tela `Painéis e relatórios` mostra contas de clientes: dele o bot lê só abas e títulos. Toda lista e todo card da tela `CRM` são de clientes ou leads: deles o bot lê só os nomes de abas, listas, colunas e botões, nunca as linhas nem os cards.
+- Aviso que cobre a página ao abrir: feche no "×" (no CRM, "Fechar"). Não marque "Não aparecer novamente" (no CRM, "Não mostrar novamente").
+- Tela de login ou de verificação de identidade (no CRM, "Registre seu celular"): pare e peça ao assessor que passe dela. Nunca digite senha, token nem código, e não clique nos links dessa tela.
 
 Como cada pedido é atendido (o "Meio" de cada pedido):
 
@@ -41,6 +41,8 @@ Pedidos que o mapa cobre:
 - Entradas e saídas de dinheiro no último dia atualizado: tela `Relatórios operacionais`, "Captação". Meio: export.
 - Contas habilitadas, ativadas, reativadas ou evadidas no último dia atualizado: tela `Relatórios operacionais`, "Contas". Meio: export.
 - Saldo, posição e perfil de um cliente: os três relatórios acima filtrados pela conta pedida. A tela `Posição consolidada` também mostra o perfil no card. Meio: export.
+- O que o CRM oferece (prioridades do dia, clientes, leads, oportunidades, tarefas, agenda, relatórios): tela `CRM`. Meio: menu.
+- Quem contatar hoje, aniversariantes, leads e oportunidades em aberto ou atrasados, tarefas do dia, metas e régua de relacionamento: tela `CRM`, a aba e a lista que a seção indica para cada um. Meio: menu: o bot diz onde está e não lê as linhas nem os cards.
 
 ## Busca de cliente
 
@@ -304,3 +306,32 @@ Pedidos: o que um painel mostra: o nome e a descrição do card; para as abas, "
 Permitido: a busca; as categorias; a paginação; "Acessar"; as abas e os botões de página de um painel aberto.
 
 Proibido: o ícone "..." de cada gráfico ou tabela do painel, que abre "Exportar dados".
+
+## CRM
+
+CRM do assessor (Salesforce): prioridades de contato do dia, clientes, leads, oportunidades, tarefas e agenda.
+
+- Endereço: `https://assessorxp.lightning.force.com/lightning/page/home`. Entre pelo menu lateral do Hub: "Conteúdos e Atalhos" › "ATALHOS" › "CRM", que abre o CRM numa aba nova. Dentro dele, cada aba tem URL própria (`/lightning/o/Account/home`, `/lightning/n/Tela_de_Prioridades`). Feche a aba do CRM ao terminar.
+- Conferida em: 02/12/2026.
+- Ao entrar podem aparecer "Registre seu celular" (pare, como na tela de login) e avisos de funcionalidade nova (feche em "Fechar").
+- Barra do app, no alto, com o que cada aba oferece:
+  - "Início": "Minhas metas" do assessor (clientes com contato, atividades críticas, Expert Allocation, tarefas e campanhas, de hoje e da semana anterior), "Enquadramento do mês" (aderência à régua de relacionamento, atividades vencidas sem tratativa), "Leads mapeados" e "Oportunidades mapeadas" por etapa.
+  - "Tela de Prioridades": um card por cliente a contatar, com as atividades críticas, o último relacionamento e as últimas revisões. Botões de filtro no alto: "Todos clientes", "Atividades Críticas", "Tarefas", "Campanhas escritório", "Expert Allocation", "Consultivas", "Informações do cliente". Em "Atividades Críticas", "Filtrar por atividade" separa "Boas-vindas", "Liquidação Master", "Revisão anual" e "Saldo em Conta".
+  - "Contas" (os clientes): listas prontas, trocadas no seletor ao lado do título, como "Minhas Contas", "Clientes aniversário Hoje", "Base Ativação", "Base Habilitação", "Envios previstos NPS" e "Contas para oportunidades". "Minhas Contas" mostra só a carteira do assessor logado, com relacionamento, nome, conta, contato, patrimônio, share of wallet, classificação e saldo em conta. "Todas as Contas" não foi conferida.
+  - "Leads": listas por situação, como "Meus Leads abertos", "Meus Leads com atividades hoje", "Meus Leads com relacionamento atrasado", uma "Meus Leads com status" por etapa e "Meus Leads perdidos".
+  - "Oportunidades": listas como "Minhas Oportunidades abertas", "Minhas Oportunidades Atrasadas", "Fechando neste mês", "Oportunidades Estagnadas" e uma por tipo de produto ("Tipo - Aportes", "Tipo - Crédito", "Tipo - Seguros" e outras).
+  - "Tarefas": listas de tarefas abertas, atrasadas, do dia, delegadas e recorrentes. "Calendário": agenda semanal do assessor. "Contatos": listas de contatos.
+  - "Relatórios" e "Painéis": relatórios e painéis do Salesforce, em pastas como "Indicadores Assessor" e "Acompanhamento de Oportunidades". No relatório conferido, o menu não tinha "Exportar" e o corpo ficava num quadro que a leitura de texto não alcançou. Painéis não conferidos.
+  - "Configurações do Escritório": sem permissão para o usuário conferido. "Chatter" e a página de um cliente: não conferidos.
+
+Pedidos (o bot diz a aba e a lista; não lê linhas nem cards, e nenhum número sai daqui). Meio: menu.
+
+- Quem contatar hoje: "Tela de Prioridades", botão "Atividades Críticas"; o motivo em "Filtrar por atividade". Saldo parado em número: tela `Relatórios operacionais`, "Saldo Consolidado".
+- Aniversariantes do dia: "Contas", lista "Clientes aniversário Hoje".
+- Leads ou oportunidades em aberto, atrasados ou de um tipo: "Leads" ou "Oportunidades", a lista da situação.
+- Tarefas do dia ou atrasadas: "Tarefas", a lista.
+- Metas e régua de relacionamento: "Início".
+
+Permitido: as abas da barra do app; o seletor de lista ao lado do título; na "Tela de Prioridades", os botões de filtro do alto e "Filtrar por atividade"; "Fechar" nos avisos.
+
+Proibido: o nome do cliente ou do lead numa linha ou card (abre a página dele; cliente só pela tela `Busca de cliente`); "Registrar relacionamento" e "Não consegui contato" nos cards; "Criar", "Novas Tarefas", "Criar Oportunidades", "Gerenciar TAGs", "Alterar proprietário", "Alterar status: Perdido" e "Novo compromisso", no alto das listas; o "+" do topo, que cria registro; o lápis de editar nas células; "Salvar como" e "Adicionar ao painel", no menu do relatório; "Lembre-me mais tarde" e "Não desejo registrar meu celular".
