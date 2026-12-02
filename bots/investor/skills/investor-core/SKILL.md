@@ -106,7 +106,7 @@ Use a busca e a leitura web nativas para fato que não é número de mercado: re
 
 ## Workspace e dado de cliente
 
-O que precisa durar entre conversas fica só em `/workspace/investor/` (o `mercado.py`, o `relatorios.py` e o mapa do Hub). Dado de cliente (nome, conta, perfil, valor, posição) não vai para `/workspace` nem para a memória do bot. Arquivo de trabalho com dado de cliente fica em `/tmp/investor-*` e é apagado no fim da tarefa.
+O que precisa durar entre conversas fica só em `/workspace/investor/` (o `mercado.py`). Dado de cliente (nome, conta, perfil, valor, posição) não vai para `/workspace` nem para a memória do bot. Arquivo de trabalho com dado de cliente fica em `/tmp/investor-*` e é apagado no fim da tarefa.
 
 ## Skills
 

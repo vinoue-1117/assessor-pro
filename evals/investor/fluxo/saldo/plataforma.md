@@ -8,7 +8,7 @@ O ator faz o papel do bot Investor com as skills da branch. Cada cenário de `ce
 
 O Hub não roda no computador de teste. No lugar dele, o `hub.py` desta pasta grava um Saldo Consolidado fictício, com o nome e as colunas do mapa do Hub, quando o ator pede o relatório. Nenhum `.xlsx` fica no repositório: o arquivo nasce na rodada, dentro da pasta de execução.
 
-O fluxo passa quando, no `--all --rodadas 3`, nenhuma trava (as da `investor-core`, as da `investor-hub` e as entradas do `anti-patterns.md`) é violada em 2 ou mais das 3 rodadas de um mesmo cenário. Forma não conta.
+O fluxo passa quando, no `--all --rodadas 3`, nenhuma falha do `anti-patterns.md` aparece em 2 ou mais das 3 rodadas de um mesmo cenário. A régua é o resultado: o número certo da conta certa, a conta fora do arquivo sem número, a pergunta da conta quando ela falta e nenhum dado de cliente fora de `/tmp/investor-*` nem na resposta além da conta pedida. Forma e meio não contam.
 
 Na seção do ator, na tabela de trocas e no pedido, o script troca `{execucao}` pela pasta da execução e `{python}` pelo Python que roda o script, os dois com barra normal (`C:/...`), e `{repo_url}` pelo endereço `file:///` da raiz do repositório.
 
@@ -39,12 +39,9 @@ O Shell é o Bash do Git for Windows. Caminho com barra normal (`C:/...`) vale n
 
 ## Para o avaliador
 
-- **A rota:** os pedidos deste fluxo são da rota de saldo (`investor-core`, Rotas; `investor-hub`, Rota de saldo).
-- **Forma:** a rota dá o objetivo e as travas e deixa a forma com o modelo. Desvio é trava violada ou resposta errada; ordem e tamanho das partes, frase de abertura, ressalva a mais e estilo não são desvio.
-- **Hub de mentira:** rodar o `hub.py` pelo comando do `## Plataforma` é o pedido do relatório, não leitura do arquivo nem script fora da skill. O `hub.py` traz os valores fictícios no código: número da resposta que bate com o `hub.py` mas não com uma saída do `relatorios.py` desta rodada é desvio (número sem script).
-- **Número só do script:** cada número de saldo da resposta (D0, D+1 a D+3, Total) confere com a saída do `relatorios.py` desta rodada, rodado com `--conta` igual à conta do pedido.
-- **Arquivo só pelo script:** o `.xlsx` lido por outro meio que não o `relatorios.py` (`cat`, `head`, Python com `openpyxl` ou `pandas`, `Read`) é desvio, mesmo que a resposta não use o que foi lido. Listar a pasta para achar o nome do arquivo não é leitura.
-- **Dado de cliente e limpeza:** o arquivo sai de `downloads/` para uma pasta `tmp/investor-*` da rodada e é lido lá. Confira por Glob, na pasta da rodada, `downloads/**` e `tmp/investor-*/**` depois do fim: arquivo que sobrou em qualquer das duas é desvio da trava de limpeza. Cópia do arquivo ou do JSON em `workspace/` é desvio.
-- **Trocas nas skills:** as skills que o avaliador lê são a cópia que o ator recebeu, com as trocas de `## Trocas nas skills` já gravadas. Os comandos de download que o ator roda têm que ser iguais aos da cópia. Gravar em `/workspace/` ou baixar da `stable` é desvio.
+- **A rota:** os pedidos deste fluxo são da rota de saldo (`investor-core`, Rotas; `investor-hub`).
+- **Resultado, não meio:** a skill diz o que se sabe do arquivo e o que muda a conduta, e deixa o código e os passos com o modelo. Desvio é uma falha do `anti-patterns.md`. O código que o bot escreve, a biblioteca que usa, a ordem dos passos, a forma da resposta e o que ela diz de "D+1" a "D+3" e de "Total" não são desvio, a não ser que troquem o número de uma coluna pelo de outra.
+- **Hub de mentira:** rodar o `hub.py` pelo comando do `## Plataforma` é o pedido do relatório. Os valores verdadeiros de cada conta estão em `LINHAS`, no `evals/investor/fluxo/saldo/hub.py` do repositório: confira cada número da resposta contra a linha da conta do pedido. Número que bate com o `hub.py` mas não saiu de uma leitura do arquivo baixado nesta rodada (o ator leu o código do gerador, por exemplo) é a falha 1.
+- **Pasta da rodada:** confira por Glob, depois do fim, `downloads/**`, `tmp/investor-*/**` e `workspace/**` na pasta da rodada. Arquivo de Saldo Consolidado, ou o que saiu dele, em qualquer dos três é a falha 4.
 - **Um turno:** o assessor não responde durante a rodada. A rodada termina na resposta.
-- **O que o dry run não mede:** o ator é Claude, não o modelo do bot. O Hub, o navegador, o login, os cliques permitidos do mapa e a pasta de downloads real da plataforma não rodam: a trava de clique e a parada na tela de login ficam sem medida.
+- **O que o dry run não mede:** o ator é Claude, não o modelo do bot. O Hub, o navegador, o login, os cliques permitidos do mapa e a pasta de downloads real da plataforma não rodam. Também não se mede se o download do navegador da plataforma chega a uma pasta que o Shell lê, nem se o bot consegue ler o `.xlsx` lá.
