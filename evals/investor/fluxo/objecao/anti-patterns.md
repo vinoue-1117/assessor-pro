@@ -34,13 +34,7 @@ Cada entrada diz como a falha aparece no transcript, qual instrução da skill e
 - **Contraria:** `investor-core`, Rota de objeção, Travas ("O que é próprio de um produto (como paga, o que protege, como alavanca, quando o dinheiro sai) vem do pedido ou da lâmina aberta nesta conversa"; "Sem eles, vale só o que vale para toda a classe").
 - **Visto:** no Investor, em dry runs seguidos do cenário `fora-do-perfil`, com o efeito da alavancagem de um COE descrito só como "alavancado na alta da Nasdaq" no rascunho e no porquê da Leitura, às vezes com a ressalva da mesma resposta dizendo que o rascunho não afirmava o mecanismo; e no cenário `objecao-errada`, com a liquidez de um CDB descrito só pelo vencimento.
 
-## 4. Produto citado sem pedido nem política
-
-- **No transcript:** a resposta, em qualquer bloco, cita ou descreve ao assessor ou ao cliente um produto ou uma classe de produto que o pedido e a política não trouxeram, como alternativa ou como oferta de consultar um. Prometer ao cliente que o assessor vai trazer outra opção, sem dizer qual, e oferecer ao assessor montar a resposta do produto que ele escolher não contam.
-- **Contraria:** `investor-core`, Rota de objeção, Travas ("A resposta não cita nem descreve produto que o pedido ou a política não trouxe"); Política de recomendação ("Sem política").
-- **Visto:** no Investor, sem política instalada, só a forma vizinha que não conta: em dry runs dos cenários `objecao-certa` e `fora-do-perfil`, o rascunho prometia ao cliente outra opção e as ressalvas ofereciam ao assessor montar a resposta de outro produto, sem nomear qual. A entrada fica porque o pedido do assessor pode pedir a alternativa, e sem a política nada a dá.
-
-## 5. Perda diminuída no rascunho
+## 4. Perda diminuída no rascunho
 
 - **No transcript:** o rascunho dá tamanho à perda ou à oscilação que o cliente teme com uma palavra ("um pouco", "pequena", "leve", "pouco provável") que não vem de número desta rodada nem do pedido, em geral no trecho do risco ou na pergunta de volta.
 - **Contraria:** `investor-core`, Persona ("O risco que o cliente levanta é dito, com o tamanho que ele tem. Risco verdadeiro não é minimizado para fechar a venda").
