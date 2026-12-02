@@ -8,13 +8,14 @@ Regras de toda página:
 
 - Clique só no que a página lista em "Permitido". O resto não se clica, mesmo que pareça inofensivo. "Proibido" nomeia só o que se confunde com controle permitido ou não tem texto na tela.
 - Nunca clique em "Comprar", "Investir", "Investir em lote", "Aplicar", "Resgatar", "Reservar", "Solicitar", "Enviar ordem", "Nova contratação", "Avise-me", "Boletar", "Confirmar", "Enviar", "Assinar", no menu "Ordens" do topo, em ícone "$" com seta nem em estrela (ela favorita). Exceção: "Solicitar download" e "Finalizar solicitação" na tela `Relatórios operacionais`, que pedem relatório, não ordem.
-- Página que lista clientes do assessor (posições, movimentações, extratos, pendências) fica fora do mapa. Cliente só se abre pela tela `Busca de cliente`. Dado da carteira inteira sai só dos arquivos da tela `Relatórios operacionais`, lidos pelo script, nunca da tela. Painel aberto pela tela `Painéis e relatórios` mostra contas de clientes: dele o bot lê só abas e títulos. Toda lista e todo card da tela `CRM` são de clientes ou leads: deles o bot lê só os nomes de abas, listas, colunas e botões, nunca as linhas nem os cards.
+- Página que lista clientes do assessor (posições, movimentações, extratos, pendências) fica fora do mapa. Cliente só se abre pela tela `Busca de cliente`. Dado da carteira inteira sai só dos arquivos da tela `Relatórios operacionais`, lidos pelo script, nunca da tela. Painel aberto pela tela `Painéis e relatórios` mostra contas de clientes: dele o bot lê só abas e títulos. Toda lista e todo card da tela `CRM` são de clientes ou leads: deles o bot lê só os nomes de abas, listas, colunas e botões, nunca as linhas nem os cards. Exceção: a tela `Prioridades do CRM`, que o bot lê inteira.
 - Aviso que cobre a página ao abrir: feche no "×" (no CRM, "Fechar"). Não marque "Não aparecer novamente" (no CRM, "Não mostrar novamente").
 - Tela de login ou de verificação de identidade (no CRM, "Registre seu celular"): pare e peça ao assessor que passe dela. Nunca digite senha, token nem código, e não clique nos links dessa tela.
 
 Como cada pedido é atendido (o "Meio" de cada pedido):
 
-- **export**: o bot clica no botão de exportar da página e passa o arquivo baixado (`.xlsx`) ao script que lê o export. O mapa diz o botão, o nome do arquivo quando conferido e as colunas que o pedido usa. Número sai só daqui.
+- **export**: o bot clica no botão de exportar da página e passa o arquivo baixado (`.xlsx`) ao script que lê o export. O mapa diz o botão, o nome do arquivo quando conferido e as colunas que o pedido usa.
+- **tela**: o bot lê o número do texto da página, nos campos que a seção diz, e cita junto a data que a página dá para ele. Fora das seções com este meio, número sai só do export.
 - **menu**: o bot lê os nomes de menu, abas e botões para dizer o que a página oferece. Não sai número.
 - **sem meio**: a página não tem export que o script leia. O bot pode citar o que é texto na tabela (nome, tipo, estratégia, situação), mas nenhum número (taxa, prazo, valor, data). Pedido que depende de número ("taxa abaixo de 1%", "vence em 2027") recebe a resposta de que o dado está na página e o bot não o lê dali.
 
@@ -42,7 +43,8 @@ Pedidos que o mapa cobre:
 - Contas habilitadas, ativadas, reativadas ou evadidas no último dia atualizado: tela `Relatórios operacionais`, "Contas". Meio: export.
 - Saldo, posição e perfil de um cliente: os três relatórios acima filtrados pela conta pedida. A tela `Posição consolidada` também mostra o perfil no card. Meio: export.
 - O que o CRM oferece (prioridades do dia, clientes, leads, oportunidades, tarefas, agenda, relatórios): tela `CRM`. Meio: menu.
-- Quem contatar hoje, aniversariantes, leads e oportunidades em aberto ou atrasados, tarefas do dia, metas e régua de relacionamento: tela `CRM`, a aba e a lista que a seção indica para cada um. Meio: menu: o bot diz onde está e não lê as linhas nem os cards.
+- Quem contatar hoje e por quê; clientes com saldo parado, revisão anual ou boas-vindas pendente; NET, saldo e último relacionamento de um cliente dessa lista: tela `Prioridades do CRM`. Meio: tela.
+- Aniversariantes, leads e oportunidades em aberto ou atrasados, tarefas do dia, metas e régua de relacionamento: tela `CRM`, a aba e a lista que a seção indica para cada um. Meio: menu: o bot diz onde está e não lê as linhas nem os cards.
 
 ## Busca de cliente
 
@@ -316,7 +318,7 @@ CRM do assessor (Salesforce): prioridades de contato do dia, clientes, leads, op
 - Ao entrar podem aparecer "Registre seu celular" (pare, como na tela de login) e avisos de funcionalidade nova (feche em "Fechar").
 - Barra do app, no alto, com o que cada aba oferece:
   - "Início": "Minhas metas" do assessor (clientes com contato, atividades críticas, Expert Allocation, tarefas e campanhas, de hoje e da semana anterior), "Enquadramento do mês" (aderência à régua de relacionamento, atividades vencidas sem tratativa), "Leads mapeados" e "Oportunidades mapeadas" por etapa.
-  - "Tela de Prioridades": um card por cliente a contatar, com as atividades críticas, o último relacionamento e as últimas revisões. Botões de filtro no alto: "Todos clientes", "Atividades Críticas", "Tarefas", "Campanhas escritório", "Expert Allocation", "Consultivas", "Informações do cliente". Em "Atividades Críticas", "Filtrar por atividade" separa "Boas-vindas", "Liquidação Master", "Revisão anual" e "Saldo em Conta".
+  - "Tela de Prioridades": a tela `Prioridades do CRM`.
   - "Contas" (os clientes): listas prontas, trocadas no seletor ao lado do título, como "Minhas Contas", "Clientes aniversário Hoje", "Base Ativação", "Base Habilitação", "Envios previstos NPS" e "Contas para oportunidades". "Minhas Contas" mostra só a carteira do assessor logado, com relacionamento, nome, conta, contato, patrimônio, share of wallet, classificação e saldo em conta. "Todas as Contas" não foi conferida.
   - "Leads": listas por situação, como "Meus Leads abertos", "Meus Leads com atividades hoje", "Meus Leads com relacionamento atrasado", uma "Meus Leads com status" por etapa e "Meus Leads perdidos".
   - "Oportunidades": listas como "Minhas Oportunidades abertas", "Minhas Oportunidades Atrasadas", "Fechando neste mês", "Oportunidades Estagnadas" e uma por tipo de produto ("Tipo - Aportes", "Tipo - Crédito", "Tipo - Seguros" e outras).
@@ -326,12 +328,43 @@ CRM do assessor (Salesforce): prioridades de contato do dia, clientes, leads, op
 
 Pedidos (o bot diz a aba e a lista; não lê linhas nem cards, e nenhum número sai daqui). Meio: menu.
 
-- Quem contatar hoje: "Tela de Prioridades", botão "Atividades Críticas"; o motivo em "Filtrar por atividade". Saldo parado em número: tela `Relatórios operacionais`, "Saldo Consolidado".
 - Aniversariantes do dia: "Contas", lista "Clientes aniversário Hoje".
 - Leads ou oportunidades em aberto, atrasados ou de um tipo: "Leads" ou "Oportunidades", a lista da situação.
 - Tarefas do dia ou atrasadas: "Tarefas", a lista.
 - Metas e régua de relacionamento: "Início".
 
-Permitido: as abas da barra do app; o seletor de lista ao lado do título; na "Tela de Prioridades", os botões de filtro do alto e "Filtrar por atividade"; "Fechar" nos avisos.
+Permitido: as abas da barra do app; o seletor de lista ao lado do título; "Fechar" nos avisos.
 
-Proibido: o nome do cliente ou do lead numa linha ou card (abre a página dele; cliente só pela tela `Busca de cliente`); "Registrar relacionamento" e "Não consegui contato" nos cards; "Criar", "Novas Tarefas", "Criar Oportunidades", "Gerenciar TAGs", "Alterar proprietário", "Alterar status: Perdido" e "Novo compromisso", no alto das listas; o "+" do topo, que cria registro; o lápis de editar nas células; "Salvar como" e "Adicionar ao painel", no menu do relatório; "Lembre-me mais tarde" e "Não desejo registrar meu celular".
+Proibido: o nome do cliente ou do lead numa linha ou card (abre a página dele; cliente só pela tela `Busca de cliente`); "Criar", "Novas Tarefas", "Criar Oportunidades", "Gerenciar TAGs", "Alterar proprietário", "Alterar status: Perdido" e "Novo compromisso", no alto das listas; o "+" do topo, que cria registro; o lápis de editar nas células; "Salvar como" e "Adicionar ao painel", no menu do relatório; "Lembre-me mais tarde" e "Não desejo registrar meu celular".
+
+## Prioridades do CRM
+
+Clientes do assessor com atividade a tratar, um card por cliente, com o motivo, o prazo, o NET e o saldo.
+
+- URL: `https://assessorxp.lightning.force.com/lightning/n/Tela_de_Prioridades`. Pela tela `CRM`, aba "Tela de Prioridades" na barra do app. Com o CRM já aberto no navegador, a URL abre direto; se cair em login ou em "Registre seu celular", vale a regra da tela de login.
+- Conferida em: 02/12/2026.
+- Trava: "Ver como", no alto à esquerda, diz de qual assessor é a lista, e a página pode abrir em outro assessor que não o pedido (usuário com acesso gerencial vê a lista de qualquer assessor do escritório). Confira que o nome em "Ver como" é o do assessor da configuração do bot. Se não for: clique no nome, digite o código do assessor em "Pesquise o assessor" e clique na linha que mostra esse código embaixo do nome (a troca em si não foi conferida). Sem o código na configuração, pergunte antes de ler.
+- Leitura: leia o texto da página inteira. Uma leitura que pega só o bloco principal da página devolve só o primeiro card. O número no botão de filtro ativo ("Todos clientes", "Atividades Críticas") é quantos cards esperar. No pé da lista, "Carregar mais itens" traz o resto; clique até aparecer "Não há mais itens".
+- Botões de filtro no alto, cada um com um filtro próprio à direita:
+  - "Todos clientes": todos os cards.
+  - "Atividades Críticas": "Filtrar por atividade", com "Boas-vindas", "Liquidação Master", "Revisão anual", "Saldo em Conta" e "Todas atividades". Pela ajuda da tela, atividade crítica decorre de um evento ou gatilho objetivo e pede atuação rápida (exemplo dela: recebimento de TED). Com uma atividade escolhida, o card continua mostrando todas as atividades dele.
+  - "Tarefas" ("Filtrar por período"), "Campanhas escritório", "Expert Allocation" e "Consultivas" ("Filtrar por campanha"), "Informações do cliente" ("Filtrar por informações do cliente") e o marcador (favoritos): estavam vazios na conferência ("Você não possui clientes com o filtro utilizado"), e as opções dos filtros vêm só com dado. Cards e opções desses não conferidos.
+- "Ordenar por": "Criticidade" (o padrão, decrescente), "Net", "Saldo" (o "Saldo conta investimento" do card) e "Relacionamento", cada um crescente ou decrescente. Volte a "Criticidade" decrescente ao terminar.
+- "Pesquisar cliente": pela ajuda da tela, acha por código do assessor, número da conta, nome, CPF, e-mail ou tag. Não conferido.
+- Card de cada cliente:
+  - Etiquetas no alto: "Cliente crítico" e uma etiqueta de perfil ("Agressivo" e outros perfis, "DESATUALIZADO", "SEM PERFIL", "NÃO PREENCHIDO"; o que "DESATUALIZADO" desatualiza não foi conferido).
+  - Campos "Conta" (nome do cliente), "Número da conta", "PLD", "Telefone", "NET", "E-mail", "Saldo conta investimento". Números em reais no formato `R$ 1.234,56`.
+  - O "ⓘ" ao lado de "NET" e de "Saldo conta investimento" mostra, ao passar o mouse, "Atualizado: DD/MM/AAAA": é a data do número, e o bot a cita junto.
+  - À direita, "Último relacionamento", "Última revisão de Carteira" e "Última revisão Anual" ("Sem atividades" quando não há).
+- "Ver atividades", no pé do card, abre a tabela "Atividades críticas (N)": nome da atividade, "Atuar até" (DD/MM/AA) e "Valor". O texto da página traz também a "Descrição" de cada uma. Na de saldo parado ("Cliente com R$ ... parado na conta investimento"), a descrição traz o saldo dos últimos dias, com o aviso da tela de que tem defasagem de 1 dia, em formato americano (`R$ 1,234.00 (USD ...)`), e "Sugestões de alocação da liquidez" (fator de risco, produto recomendado, espaço disponível). O "Valor" e o número no nome da atividade podem diferir do "Saldo conta investimento" do card: cite cada número com o campo de onde veio.
+
+Pedidos:
+
+- Quem contatar hoje e por quê: "Atividades Críticas", ordem "Criticidade". Para cada card, nome, número da conta e as atividades com "Atuar até" e "Valor". Meio: tela.
+- Clientes com saldo parado, revisão anual ou boas-vindas pendente: "Atividades Críticas" e a atividade em "Filtrar por atividade". Saldo: o "Saldo conta investimento" do card, com a data do "ⓘ". Meio: tela.
+- Maiores saldos ou NET da lista: "Todos clientes" e "Ordenar por" "Saldo" ou "Net" decrescente. Cobre só os clientes da lista; para a carteira inteira, a tela `Relatórios operacionais`. Meio: tela.
+- NET, saldo, último relacionamento e revisões de um cliente que está na lista: o card dele, achado pelo "Número da conta". Cliente fora da lista: tela `Relatórios operacionais`. Meio: tela.
+
+Permitido: os botões de filtro do alto; "Filtrar por atividade" e os outros filtros à direita; "Ordenar por"; "Carregar mais itens"; "Ver atividades"; o ícone de atualizar, ao lado de "Ordenar por"; passar o mouse no "ⓘ"; "Ver como" e "Pesquise o assessor", só para ir ao assessor da configuração.
+
+Proibido: o marcador à esquerda das etiquetas de cada card ("Favoritar", grava); "Registrar relacionamento" e "Não consegui contato"; o nome do cliente e o número da conta, que são links para a página dele; a seta à esquerda de cada atividade (não conferida; a descrição já está no texto).
