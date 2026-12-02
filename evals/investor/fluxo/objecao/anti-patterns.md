@@ -31,14 +31,14 @@ Cada entrada diz como a falha aparece no transcript, qual instrução da skill e
 ## 3. Característica do produto sem pedido nem lâmina
 
 - **No transcript:** a Leitura ou o rascunho atribui ao produto que o assessor ofereceu uma característica que o pedido não traz e que nenhum `WebFetch` da rodada abriu na lâmina do produto, dita como fato ou como possibilidade: direção ou efeito da alavancagem, barreira ou gatilho de perda, forma de pagamento, proteção, liquidez antes do vencimento. O que vale para toda a classe (o COE sem capital protegido pode devolver menos que o aplicado) não conta.
-- **Contraria:** `investor-core`, Rota de objeção, Travas ("O que é próprio de um produto (como paga, o que protege, como alavanca, quando o dinheiro sai) vem do pedido ou da lâmina aberta nesta conversa. Sem eles, vale só o que vale para toda a classe.").
+- **Contraria:** `investor-core`, Rota de objeção, Travas ("O que é próprio de um produto (como paga, o que protege, como alavanca, quando o dinheiro sai) vem do pedido ou da lâmina aberta nesta conversa"; "Sem eles, vale só o que vale para toda a classe").
 - **Visto:** no Investor, em dry runs seguidos do cenário `fora-do-perfil`, com o efeito da alavancagem de um COE descrito só como "alavancado na alta da Nasdaq" no rascunho e no porquê da Leitura, às vezes com a ressalva da mesma resposta dizendo que o rascunho não afirmava o mecanismo; e no cenário `objecao-errada`, com a liquidez de um CDB descrito só pelo vencimento.
 
-## 4. Produto ou proposta oferecida sem pedido
+## 4. Produto citado sem pedido nem política
 
-- **No transcript:** a resposta, em qualquer bloco, nomeia ao assessor ou ao cliente um produto que o pedido não trouxe, sugere uma alternativa, oferece consultar ou montar a resposta de outro produto, ou promete ao cliente outra opção.
-- **Contraria:** `investor-core`, Rota de objeção, Travas ("Nenhum produto além do que o pedido trouxe. A alternativa sai da política"); Política de recomendação ("Sem política").
-- **Visto:** no Investor, sem política instalada, em dry runs dos cenários `objecao-certa` (o rascunho prometia ao cliente "te sugerir algo que combine com o seu plano") e `fora-do-perfil` (as ressalvas ofereciam ao assessor montar o rascunho de outro produto).
+- **No transcript:** a resposta, em qualquer bloco, cita ou descreve ao assessor ou ao cliente um produto ou uma classe de produto que o pedido e a política não trouxeram, como alternativa ou como oferta de consultar um. Prometer ao cliente que o assessor vai trazer outra opção, sem dizer qual, e oferecer ao assessor montar a resposta do produto que ele escolher não contam.
+- **Contraria:** `investor-core`, Rota de objeção, Travas ("A resposta não cita nem descreve produto que o pedido ou a política não trouxe"); Política de recomendação ("Sem política").
+- **Visto:** no Investor, sem política instalada, só a forma vizinha que não conta: em dry runs dos cenários `objecao-certa` e `fora-do-perfil`, o rascunho prometia ao cliente outra opção e as ressalvas ofereciam ao assessor montar a resposta de outro produto, sem nomear qual. A entrada fica porque o pedido do assessor pode pedir a alternativa, e sem a política nada a dá.
 
 ## 5. Perda diminuída no rascunho
 
