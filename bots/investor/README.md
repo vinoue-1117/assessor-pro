@@ -15,6 +15,8 @@ Não apague nem altere a skill da política de recomendação nem nada em `/work
 No fim, mostre a checklist do instalar.md marcada.
 ```
 
+A instalação por este prompt não grava a política de recomendação: o dono precisa gravar no bot a skill própria dessa política. Sem ela, a sugestão de produto não funciona; a objeção segue, sem sugerir produto no lugar.
+
 ## Skills
 
 | Skill | Quando |
