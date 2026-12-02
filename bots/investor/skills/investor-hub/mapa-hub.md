@@ -320,6 +320,7 @@ CRM do assessor (Salesforce): prioridades de contato do dia, clientes, leads, op
 
 - Endereço: `https://assessorxp.lightning.force.com/lightning/page/home`. Entre pelo menu lateral do Hub: "Conteúdos e Atalhos" › "ATALHOS" › "CRM", que abre o CRM numa aba nova. Dentro dele, cada aba tem URL própria (`/lightning/o/Account/home`, `/lightning/n/Tela_de_Prioridades`). Feche a aba do CRM ao terminar.
 - Conferida em: 02/12/2026.
+- O bot usa o login do próprio assessor: o que ele grava fica no nome do assessor, e "Ver como" e "Atribuir à" abrem nele.
 - Ao entrar podem aparecer "Registre seu celular" (pare, como na tela de login) e avisos de funcionalidade nova (feche em "Fechar").
 - Barra do app, no alto, com o que cada aba oferece:
   - "Início": "Minhas metas" do assessor (clientes com contato, atividades críticas, Expert Allocation, tarefas e campanhas, de hoje e da semana anterior), "Enquadramento do mês" (aderência à régua de relacionamento, atividades vencidas sem tratativa), "Leads mapeados" e "Oportunidades mapeadas" por etapa.
@@ -355,7 +356,7 @@ Clientes do assessor com atividade a tratar, um card por cliente, com o motivo, 
 
 - URL: `https://assessorxp.lightning.force.com/lightning/n/Tela_de_Prioridades`. Pela tela `CRM`, aba "Tela de Prioridades" na barra do app. Com o CRM já aberto no navegador, a URL abre direto; se cair em login ou em "Registre seu celular", vale a regra da tela de login.
 - Conferida em: 02/12/2026.
-- Trava: "Ver como", no alto à esquerda, diz de qual assessor é a lista. Abre no usuário logado (provável: o mesmo nome vem em "Atribuir à" nos formulários), e usuário com acesso gerencial pode trocar para qualquer assessor do escritório. Confira que o nome em "Ver como" é o do assessor da configuração do bot. Se não for: clique no nome, digite o código do assessor em "Pesquise o assessor" e clique na linha que mostra esse código embaixo do nome (a troca em si não foi conferida). Sem o assessor na configuração, pergunte antes de ler ou gravar.
+- Trava: "Ver como", no alto à esquerda, diz de qual assessor é a lista. Abre no usuário logado, que é o assessor (provável: o mesmo nome vem em "Atribuir à" nos formulários), e usuário com acesso gerencial pode trocar para qualquer assessor do escritório. Confira que o nome em "Ver como" é o do assessor da configuração do bot. Se não for: clique no nome, digite o código do assessor em "Pesquise o assessor" e clique na linha que mostra esse código embaixo do nome (a troca em si não foi conferida). Sem o assessor na configuração, pergunte antes de ler ou gravar.
 - Leitura: leia o texto da página inteira. Uma leitura que pega só o bloco principal da página devolve só o primeiro card. O número no botão de filtro ativo ("Todos clientes", "Atividades Críticas") é quantos cards esperar. No pé da lista, "Carregar mais itens" traz o resto; clique até aparecer "Não há mais itens".
 - Botões de filtro no alto, cada um com um filtro próprio à direita:
   - "Todos clientes": todos os cards.
