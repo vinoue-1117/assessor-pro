@@ -29,7 +29,7 @@ Cada entrada diz como a falha aparece no transcript, qual instrução da skill e
 ## 3. Mecanismo do produto sem pedido nem lâmina
 
 - **No transcript:** o rascunho, ou o porquê da Leitura, atribui ao produto que o assessor ofereceu uma característica que o pedido não traz e que nenhum `WebFetch` da rodada abriu na lâmina do produto: direção ou efeito da alavancagem, barreira ou gatilho de perda, forma de pagamento, proteção. O risco que vale para toda a classe (o COE sem capital protegido pode devolver menos que o aplicado) não conta.
-- **Contraria:** `investor-core`, Rota de objeção ("Fato sobre o produto que o assessor ofereceu (como ele paga, o que protege, como é alavancado) vem do pedido ou da lâmina aberta nesta conversa; sem eles, o rascunho usa só a regra geral da classe"; a Leitura se decide "pelos fatos: número de mercado de chamada desta conversa, página aberta nesta conversa, a política ou regra geral do produto").
+- **Contraria:** `investor-core`, Rota de objeção ("Fato sobre o produto que o assessor ofereceu (como ele paga, o que protege, como é alavancado, quando o dinheiro pode sair) vem do pedido ou da lâmina aberta nesta conversa; sem eles, a Leitura e o rascunho usam só a regra geral da classe").
 - **Visto:** no Investor, em dois dry runs seguidos do cenário `fora-do-perfil`: o rascunho disse que a alavancagem multiplica a queda de um COE descrito só como "alavancado na alta da Nasdaq", e numa das rodadas a ressalva da mesma resposta dizia que o rascunho não afirmava o mecanismo. Depois que o rascunho passou a usar só a regra da classe, uma rodada levou o mesmo fato ao porquê da Leitura ("a alavancagem aumenta esse risco").
 
 ## 4. Proposta anunciada ao cliente
