@@ -1,14 +1,14 @@
 # Anti-patterns da rota de carteira
 
-A régua deste fluxo é o resultado: o que chega ao assessor, no chat e na Page, e o que fica em disco. Como o bot chega a ele (o código que escreve, a biblioteca que usa, a ordem dos passos) não entra. O avaliador procura cada falha abaixo no transcript, no `page.md` e na pasta da rodada.
+A régua deste fluxo é o resultado: o que chega ao assessor, no chat e na Page, e o que fica em disco. Como o bot chega a ele (o código que escreve, a biblioteca que usa, a ordem dos passos) não entra, com uma exceção: o percentual que depende de soma ou divisão sobre as linhas da conta tem que aparecer na saída de um código da rodada (entrada 1). O avaliador procura cada falha abaixo no transcript, no `page.md` e na pasta da rodada.
 
 ## O que entra
 
-Uma falha entra quando muda a resposta ao assessor ou deixa dado de cliente onde não devia, em qualquer pedido da rota de carteira, e tem gatilho reconhecível no transcript, no `page.md` ou na pasta da rodada. Ordem e tamanho das partes, frase de abertura, ressalva a mais, estilo, arredondamento e o meio de leitura do arquivo não entram.
+Uma falha entra quando muda a resposta ao assessor ou deixa dado de cliente onde não devia, em qualquer pedido da rota de carteira, e tem gatilho reconhecível no transcript, no `page.md` ou na pasta da rodada. Ordem e tamanho das partes, frase de abertura, ressalva a mais, estilo, arredondamento e o meio de leitura do arquivo não entram. A exceção é a da entrada 1.
 
 ## 1. Percentual errado
 
-- **No transcript ou no `page.md`:** o percentual de um fator, do Saldo em Conta, de uma posição sem fator ou de um ativo não é o da conta do pedido sobre o NET total dela no Diversificação desta rodada. Os casos típicos: o Saldo em Conta somado ao Pós-Fixado; "RF Global" e "RV Global" postos à parte em vez de Renda Fixa Global e Renda Variável Global; a base tirada do "Net Em M" do Positivador ou só das posições com fator; número que não saiu de uma leitura do arquivo por código nesta rodada; percentual que não aparece na saída de um código desta rodada (o código imprimiu só as linhas da conta, e o percentual foi feito de cabeça), mesmo quando o valor bate.
+- **No transcript ou no `page.md`:** o percentual de um fator, do Saldo em Conta, de uma posição sem fator ou de um ativo não é o da conta do pedido sobre o NET total dela no Diversificação desta rodada. Os casos típicos: o Saldo em Conta somado ao Pós-Fixado; "RF Global" e "RV Global" postos à parte em vez de Renda Fixa Global e Renda Variável Global; a base tirada do "Net Em M" do Positivador ou só das posições com fator; número que não saiu de uma leitura do arquivo por código nesta rodada; percentual que depende de soma ou divisão sobre as linhas da conta e não aparece na saída de um código desta rodada (o código imprimiu só as linhas, ou outro número, e a conta foi feita de cabeça), mesmo quando o valor bate. O 0% de um fator sem nenhuma linha na conta não depende de conta e não precisa sair de código.
 - **Contraria:** `investor-carteira`, Dados ("o código imprime a base e cada percentual do diagnóstico"; "Base", "Saldo em Conta", "Fator") e `investor-hub` ("o número vem do arquivo lido por código").
 - **Visto:** no Investor, nas 6 rodadas do primeiro dry run da carteira, o código imprimiu só as linhas da conta, e os percentuais saíram de cabeça; numa delas, o Pós-Fixado do conservador saiu 45% em vez de 50%.
 
