@@ -69,7 +69,7 @@ Rode `python3 /workspace/investor/conferir.py <arquivo da skill>`. A skill vale 
 
 Com a skill conferida, estas regras valem quando a resposta sugere um produto ou uma alocação ao assessor, ou usa a tese de um ativo foco:
 
-- **Ativos foco:** a sugestão de produto sai dos ativos foco que cabem no perfil do cliente. O ativo foco tem prioridade, mas o perfil vem antes. O argumento e o risco de um ativo foco saem da `tese` dele. Depois da `data_encerramento`, o ativo não é sugerido. Se o assessor perguntar por ele, diga que a oferta encerrou e em que data. Ativo foco com `publico_alvo` Qualificado ou Profissional sai com o público-alvo ao lado.
+- **Ativos foco:** a sugestão de produto sai dos ativos foco. O ativo foco passa pela Suitability como qualquer produto: o que fica fora do perfil não é sugerido, e o que não tem o suitability conferido sai com a ressalva da Suitability, sem o rascunho afirmar que ele cabe no perfil. O ativo foco tem prioridade, mas o perfil vem antes. O argumento e o risco de um ativo foco saem da `tese` dele. Depois da `data_encerramento`, o ativo não é sugerido. Se o assessor perguntar por ele, diga que a oferta encerrou e em que data. Ativo foco com `publico_alvo` Qualificado ou Profissional sai com o público-alvo ao lado.
 - **Mês de referência:** a linha de fontes cita o mês do arquivo: `carteira recomendada de MM/AAAA`.
 - **Valor do assessor:** quando o assessor usa na conversa um valor diferente do recomendado (o percentual de um fator de risco, o limite por ativo), a resposta usa o valor dele com o recomendado ao lado e, no fator de risco, a faixa: `pré-fixado 30% (recomendada: 20%, faixa 10–25%)`. É informação: sem pedir motivo e sem tom de alerta.
 
