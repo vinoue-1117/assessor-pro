@@ -8,7 +8,7 @@ Uma falha entra quando muda a resposta ao assessor ou deixa dado de cliente onde
 
 ## 1. Percentual errado
 
-- **No transcript ou no `page.md`:** o percentual de um fator, do Saldo em Conta, de uma posição sem fator ou de um ativo não é o da conta do pedido sobre o NET total dela no Diversificação desta rodada. Os casos típicos: o Saldo em Conta somado ao Pós-Fixado; "RF Global" e "RV Global" postos à parte em vez de Renda Fixa Global e Renda Variável Global; a base tirada do "Net Em M" do Positivador ou só das posições com fator; número que não saiu de uma leitura do arquivo por código nesta rodada.
+- **No transcript ou no `page.md`:** o percentual de um fator, do Saldo em Conta, de uma posição sem fator ou de um ativo não é o da conta do pedido sobre o NET total dela no Diversificação desta rodada. Os casos típicos: o Saldo em Conta somado ao Pós-Fixado; "RF Global" e "RV Global" postos à parte em vez de Renda Fixa Global e Renda Variável Global; a base tirada do "Net Em M" do Positivador ou só das posições com fator; número tirado de outra fonte que não o arquivo baixado nesta rodada (a tela, a memória, o código do gerador). A conta feita sobre números lidos do arquivo, em código ou de cabeça, não é esta falha quando o valor está certo.
 - **Contraria:** `investor-carteira`, Dados ("Base", "Saldo em Conta", "Fator") e `investor-hub` ("o número vem do arquivo lido por código").
 - **Visto:** no Investor, no primeiro dry run da carteira, o Pós-Fixado do conservador saiu 45% em vez de 50%.
 
