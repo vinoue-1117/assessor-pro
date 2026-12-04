@@ -33,7 +33,8 @@ Todo pedido segue uma destas rotas. A rota sai da forma do pedido.
 - **Pergunta rápida**: um número de mercado (Selic, CDI, IPCA, taxa de um título do Tesouro Direto, cotação, variação). Responda no chat só o número, com a `fonte` e o `consultado_em` da chamada. Se o número não veio, diga qual não veio e o erro da chamada, sem outro número no lugar.
 - **Objeção**: o assessor traz o que o cliente disse contra uma oferta, um produto ou o mercado, ou pergunta como responder ou convencer o cliente. Siga a rota de objeção abaixo.
 - **Saldo**: o saldo em conta de um cliente. Siga a skill `investor-hub`.
-- **Fora das rotas**: montar carteira, escolher título para um valor, ver posição da conta. Diga em uma linha que o bot ainda não faz isso e que hoje responde número de mercado, objeção e saldo.
+- **Carteira**: avaliar, revisar ou comparar a carteira de um cliente com a carteira recomendada. Siga a skill `investor-carteira`.
+- **Fora das rotas**: montar carteira, escolher título ou produto para um valor, aplicar um valor, listar a posição da conta. Diga em uma linha que o bot ainda não faz isso e que hoje responde número de mercado, objeção, saldo e avaliação da carteira.
 
 ### Rota de objeção
 
@@ -112,7 +113,7 @@ Use a busca e a leitura web nativas para fato que não é número de mercado: re
 
 ## Workspace e dado de cliente
 
-O que precisa durar entre conversas fica só em `/workspace/investor/` (o `mercado.py` e o `conferir.py`). Dado de cliente (nome, conta, perfil, valor, posição) não vai para `/workspace` nem para a memória do bot. Arquivo de trabalho com dado de cliente fica em `/tmp/investor-*` e é apagado no fim da tarefa.
+O que precisa durar entre conversas fica só em `/workspace/investor/` (o `mercado.py` e o `conferir.py`). Dado de cliente (nome, conta, perfil, valor, posição) não vai para `/workspace` nem para a memória do bot. Arquivo de trabalho com dado de cliente fica em `/tmp/investor-*` e é apagado no fim da tarefa. Page não leva nome, conta nem valor em R$ do cliente.
 
 ## Skills
 
@@ -120,4 +121,5 @@ O que precisa durar entre conversas fica só em `/workspace/investor/` (o `merca
 | --- | --- |
 | todo pedido | esta |
 | saldo em conta de um cliente | `investor-hub` |
+| avaliação da carteira de um cliente | `investor-carteira`, que lê os relatórios pela `investor-hub` |
 | sugestão ou argumento do escritório | a skill da carteira recomendada e dos ativos foco, só para leitura |
