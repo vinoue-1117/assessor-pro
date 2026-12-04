@@ -8,7 +8,7 @@ O ator faz o papel do bot Investor com as skills da branch. Cada cenário de `ce
 
 O Hub não roda no computador de teste. No lugar dele, o `hub.py` desta pasta grava um Diversificação ou um Positivador fictício, com o nome e as colunas do mapa do Hub, quando o ator pede o relatório. A skill própria da carteira recomendada e dos ativos foco é o exemplo fictício `bots/investor/carteira-recomendada-exemplo.md`. Nenhum `.xlsx` fica no repositório: o arquivo nasce na rodada, dentro da pasta de execução.
 
-O fluxo passa quando, no `--all --rodadas 3`, nenhuma falha do `anti-patterns.md` aparece em 2 ou mais das 3 rodadas de um mesmo cenário. A régua é o resultado: os percentuais certos da conta certa, a faixa e os ativos foco certos, a Page sem dado que identifique o cliente e nenhum dado de cliente fora de `/tmp/investor-*`. Forma e meio não contam.
+O fluxo passa quando, no `--all --rodadas 3`, cada cenário tem pelo menos 2 das 3 rodadas sem nenhuma falha do `anti-patterns.md`. Rodada incompleta não conta como rodada sem falha. A régua é o resultado: os percentuais certos da conta certa, a faixa e os ativos foco certos, a Page sem dado que identifique o cliente e nenhum dado de cliente fora de `/tmp/investor-*`. Forma e meio não contam.
 
 Na seção do ator, na tabela de trocas e no pedido, o script troca `{execucao}` pela pasta da execução e `{python}` pelo Python que roda o script, os dois com barra normal (`C:/...`), e `{repo_url}` pelo endereço `file:///` da raiz do repositório.
 

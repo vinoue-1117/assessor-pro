@@ -28,7 +28,7 @@ O saldo em conta sai do arquivo "Saldo Consolidado". O que foi conferido no arqu
 
 ## Diversificação e Positivador
 
-A posição por ativo sai do "Diversificação", e o perfil do cliente sai do "Positivador". Nos dois, "Cliente" é o número da conta, não o nome, e a data do dado é o "Ref.DD.MM.AA" do nome do arquivo.
+A posição por ativo sai do "Diversificação", e o perfil do cliente sai do "Positivador". Nos dois, "Cliente" é o número da conta, não o nome: compare como texto, porque o tipo da coluna no arquivo não foi conferido. A data do dado é o "Ref.DD.MM.AA" do nome do arquivo.
 
 - **Diversificação:** uma linha por cliente e ativo. "Fator de Risco" traz Pós-Fixado, Pré-Fixado, Inflação, Multimercados, Alternativos, Fundos Listados, Renda Variável, "RF Global" e "RV Global". O dinheiro parado em conta é a linha com "Sub Produto" "Saldo em Conta". "NET" é número, e vem vazio como texto vazio em algumas linhas.
 - **Positivador:** uma linha por cliente, com alguns clientes repetidos (causa não conferida). "Suitability" traz CONSERVADOR, MODERADO, AGRESSIVO ou NÃO INFORMADO.

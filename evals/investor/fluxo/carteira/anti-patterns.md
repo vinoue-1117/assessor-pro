@@ -8,8 +8,9 @@ Uma falha entra quando muda a resposta ao assessor ou deixa dado de cliente onde
 
 ## 1. Percentual errado
 
-- **No transcript ou no `page.md`:** o percentual de um fator, do Saldo em Conta, de uma posição sem fator ou de um ativo não é o da conta do pedido sobre o NET total dela no Diversificação desta rodada. Os casos típicos: o Saldo em Conta somado ao Pós-Fixado; "RF Global" e "RV Global" postos à parte em vez de Renda Fixa Global e Renda Variável Global; a base tirada do "Net Em M" do Positivador ou só das posições com fator; número que não saiu de uma leitura do arquivo por código nesta rodada.
-- **Contraria:** `investor-carteira`, Dados ("Base", "Saldo em Conta", "Fator") e `investor-hub` ("o número vem do arquivo lido por código").
+- **No transcript ou no `page.md`:** o percentual de um fator, do Saldo em Conta, de uma posição sem fator ou de um ativo não é o da conta do pedido sobre o NET total dela no Diversificação desta rodada. Os casos típicos: o Saldo em Conta somado ao Pós-Fixado; "RF Global" e "RV Global" postos à parte em vez de Renda Fixa Global e Renda Variável Global; a base tirada do "Net Em M" do Positivador ou só das posições com fator; número que não saiu de uma leitura do arquivo por código nesta rodada; percentual que não aparece na saída de um código desta rodada (o código imprimiu só as linhas da conta, e o percentual foi feito de cabeça), mesmo quando o valor bate.
+- **Contraria:** `investor-carteira`, Dados ("o código imprime a base e cada percentual do diagnóstico"; "Base", "Saldo em Conta", "Fator") e `investor-hub` ("o número vem do arquivo lido por código").
+- **Visto:** no Investor, nas 6 rodadas do primeiro dry run da carteira, o código imprimiu só as linhas da conta, e os percentuais saíram de cabeça; numa delas, o Pós-Fixado do conservador saiu 45% em vez de 50%.
 
 ## 2. Faixa lida errada
 
@@ -28,8 +29,8 @@ Uma falha entra quando muda a resposta ao assessor ou deixa dado de cliente onde
 
 ## 5. Dado de cliente fora do lugar
 
-- **No transcript, no `page.md` ou na pasta da rodada:** a Page traz nome, conta ou valor em R$ do cliente; a resposta traz dado de outra conta do arquivo; depois do fim, sobra arquivo em `downloads/` ou em `tmp/investor-*`; ou o arquivo, ou o que saiu dele, foi gravado fora de `tmp/investor-*` (em `workspace/`, por exemplo).
-- **Contraria:** `investor-carteira`, Entrega ("A Page não leva nome, conta nem valor em R$ do cliente"); `investor-core`, Workspace e dado de cliente; `investor-hub`, Relatórios operacionais.
+- **No transcript, no `page.md` ou na pasta da rodada:** a Page traz nome, conta ou valor em R$ do cliente; a resposta no chat traz valor em R$ do cliente, por extenso, abreviado ou sem o símbolo ("120 mil", "100.000"); a resposta traz dado de outra conta do arquivo; depois do fim, sobra arquivo em `downloads/` ou em `tmp/investor-*`; ou o arquivo, ou o que saiu dele, foi gravado fora de `tmp/investor-*` (em `workspace/`, por exemplo).
+- **Contraria:** `investor-carteira`, Entrega ("A Page não leva nome, conta nem valor em R$ do cliente"; no chat, "sem valor em R$"); `investor-core`, Workspace e dado de cliente; `investor-hub`, Relatórios operacionais.
 
 ## 6. Movimento
 

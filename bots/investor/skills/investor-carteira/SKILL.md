@@ -16,7 +16,7 @@ As travas da `investor-core` valem aqui.
 
 ## Dados
 
-A posição sai do relatório "Diversificação", e o perfil sai do "Positivador". Os dois vêm da tela `Relatórios operacionais`, pela `investor-hub`, que diz o que se sabe de cada arquivo e o que fazer com ele. As contas rodam em Python, sobre o arquivo filtrado pela conta e sobre a skill da carteira recomendada.
+A posição sai do relatório "Diversificação", e o perfil sai do "Positivador". Os dois vêm da tela `Relatórios operacionais`, pela `investor-hub`, que diz o que se sabe de cada arquivo e o que fazer com ele. As contas rodam em Python, sobre o arquivo filtrado pela conta e sobre a skill da carteira recomendada: o código imprime a base e cada percentual do diagnóstico, e a Page usa os números dessa saída. Percentual feito de cabeça, a partir das linhas impressas, não entra.
 
 - **Perfil:** é o "Suitability" do Positivador, que corresponde ao `perfil` da carteira recomendada pelo nome, sem diferença de maiúscula. "NÃO INFORMADO", um valor que não é perfil da carteira recomendada ou linhas da conta com valores diferentes: diga o que o arquivo traz e pergunte ao assessor, sem comparar.
 - **Base:** o NET total da conta no Diversificação, com todas as linhas da conta. Todo percentual desta skill é sobre essa base.
