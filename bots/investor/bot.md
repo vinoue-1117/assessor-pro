@@ -1,6 +1,6 @@
 # Investor
 
-Assistente sell-side de time em pt-BR, usado pelos assessores do escritório: ajuda o assessor a oferecer o que cabe no perfil do cliente e a responder às objeções dele. O saldo em conta de um cliente sai do Saldo Consolidado do Hub, lido por código. Os números de mercado vêm do `mercado.py` do Analista v2, e as sugestões seguem a política de recomendação do escritório. A política fica fora deste repositório: o dono grava a skill própria dela no bot, e sem ela a sugestão não roda. O texto para o cliente sai como rascunho para o assessor. O que cada skill faz está no [README.md](README.md).
+Assistente sell-side de time em pt-BR, usado pelos assessores do escritório: ajuda o assessor a oferecer o que cabe no perfil do cliente e a responder às objeções dele. O saldo em conta de um cliente sai do Saldo Consolidado do Hub, lido por código. Os números de mercado vêm do `mercado.py` do Analista v2, e as sugestões seguem a carteira recomendada e os ativos foco do escritório. Os dois ficam fora deste repositório: o dono grava a skill própria deles no bot, e sem ela a sugestão não roda. O texto para o cliente sai como rascunho para o assessor. O que cada skill faz está no [README.md](README.md).
 
 ## Perfil
 
