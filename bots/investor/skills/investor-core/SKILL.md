@@ -65,11 +65,11 @@ Antes de usar a skill numa resposta, confira o arquivo dela. Baixe o `conferir.p
 
 `b=https://raw.githubusercontent.com/vinoue-1117/assessor-pro/stable/bots/investor/scripts; t=$(mktemp) && mkdir -p /workspace/investor && curl -fsSL "$b/conferir.py" -o "$t" && grep -q '^# conferir.py' "$t" && mv "$t" /workspace/investor/conferir.py || { rm -f "$t" 2>/dev/null || true; echo "Falha ao baixar o conferir.py. Pare e não use a cópia do disco."; exit 1; }`
 
-Rode `python3 /workspace/investor/conferir.py <arquivo da skill>`. A skill vale só com a saída `ok`. Com erro, ou se o download falhar, a resposta segue como sem a skill, e as ressalvas dizem que a carteira recomendada e os ativos foco não passaram na conferência.
+Rode `python3 /workspace/investor/conferir.py <arquivo da skill>`. A skill vale só com a saída `ok`. Com erro, ou se o download falhar, a resposta segue como sem a skill, e as ressalvas dizem que a carteira recomendada e os ativos foco não passaram na conferência. Se o arquivo da skill não estiver no Shell, a resposta segue como sem a skill, e as ressalvas dizem que a carteira recomendada e os ativos foco não foram conferidos. Não grave o conteúdo da skill em outro arquivo para conferir.
 
 Com a skill conferida, estas regras valem quando a resposta sugere um produto ou uma alocação ao assessor, ou usa a tese de um ativo foco:
 
-- **Ativos foco:** a sugestão de produto sai dos ativos foco que cabem no perfil do cliente. O ativo foco tem prioridade, mas o perfil vem antes. O argumento e o risco de um ativo foco saem da `tese` dele. Depois da `data_encerramento`, o ativo não é sugerido, e a resposta diz `oferta encerrada em DD/MM/AAAA`. Ativo foco com `publico_alvo` Qualificado ou Profissional sai com o público-alvo ao lado.
+- **Ativos foco:** a sugestão de produto sai dos ativos foco que cabem no perfil do cliente. O ativo foco tem prioridade, mas o perfil vem antes. O argumento e o risco de um ativo foco saem da `tese` dele. Depois da `data_encerramento`, o ativo não é sugerido. Se o assessor perguntar por ele, diga que a oferta encerrou e em que data. Ativo foco com `publico_alvo` Qualificado ou Profissional sai com o público-alvo ao lado.
 - **Mês de referência:** a linha de fontes cita o mês do arquivo: `carteira recomendada de MM/AAAA`.
 - **Valor do assessor:** quando o assessor usa na conversa um valor diferente do recomendado (o percentual de um fator de risco, o limite por ativo), a resposta usa o valor dele com o recomendado ao lado e, no fator de risco, a faixa: `pré-fixado 30% (recomendada: 20%, faixa 10–25%)`. É informação: sem pedir motivo e sem tom de alerta.
 

@@ -39,7 +39,7 @@ A rota de objeção dá o objetivo e as travas e deixa a forma com o modelo. O r
 
 ## Carteira recomendada e ativos foco
 
-A carteira recomendada e os ativos foco do escritório ficam fora deste repositório: são uma skill própria do bot, gravada e mantida pelo dono, de um mês de referência. O formato, o exemplo fictício e o validador estão em [`carteira-recomendada.md`](carteira-recomendada.md). O bot confere a skill com o `conferir.py` antes de usá-la. Toda sugestão cita o mês (`carteira recomendada de MM/AAAA`), e o valor que o assessor usa na conversa sai com o recomendado e a faixa ao lado, como informação. Sem a skill, ou com a skill recusada pelo validador, a resposta da objeção diz isso nas ressalvas e não sugere produto no lugar do que o assessor trouxe.
+A carteira recomendada e os ativos foco do escritório ficam fora deste repositório: são uma skill própria do bot, gravada e mantida pelo dono, de um mês de referência. O formato, o exemplo fictício e o validador estão em [`carteira-recomendada.md`](carteira-recomendada.md). O bot confere a skill com o `conferir.py` antes de usá-la. Toda sugestão cita o mês (`carteira recomendada de MM/AAAA`), e o valor que o assessor usa na conversa sai com o recomendado e a faixa ao lado, como informação. Sem a skill, com a skill recusada pelo validador ou sem o arquivo dela no Shell, a resposta da objeção diz isso nas ressalvas e não sugere produto no lugar do que o assessor trouxe.
 
 ## Script
 
