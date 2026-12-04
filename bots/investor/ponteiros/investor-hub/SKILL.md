@@ -1,6 +1,6 @@
 ---
 name: investor-hub
-description: 'Hub do assessor e rota de saldo do Investor: siga quando o pedido for o saldo em conta de um cliente.'
+description: 'Hub do assessor e rota de saldo do Investor: siga quando o pedido for o saldo em conta de um cliente ou quando outra skill do Investor pedir um relatório do Hub.'
 ---
 
 # Instruções atuais
