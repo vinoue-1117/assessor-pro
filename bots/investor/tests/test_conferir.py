@@ -24,12 +24,13 @@ def test_exemplo_da_ok():
     assert _conferir(EXEMPLO) == (0, 'ok\n')
 
 
-# (trecho do exemplo, troca, linha de erro esperada)
+# (trecho do exemplo, troca, linha ou linhas de erro esperadas)
 QUEBRAS = {
     'mes_referencia': ('- mes_referencia: 10/2026', '- mes_referencia: 13/2026', 'mes_referencia fora de MM/AAAA'),
     'revisao': ('- revisao: 1', '- revisao: 0', 'revisao deveria ser inteiro >= 1'),
-    'secao': ('## parametros_recomendacao', '## parametros', 'secao desconhecida: parametros'),
-    'coluna': ('| perfil | fator_de_risco |', '| perfil | classe |', 'coluna desconhecida: classe'),
+    'cabecalho repetido': ('- revisao: 1', '- revisao: 1\n- revisao: 2', 'cabecalho: campo repetido: revisao'),
+    'secao': ('## parametros_recomendacao', '## parametros', ('secao desconhecida: parametros', 'falta a secao ## parametros_recomendacao')),
+    'coluna': ('| perfil | fator_de_risco |', '| perfil | classe |', ('coluna desconhecida: classe', 'falta a coluna fator_de_risco')),
     'perfil': ('| Agressivo | Pós-Fixado |', '| Sofisticado | Pós-Fixado |', 'perfil desconhecido: Sofisticado'),
     'fator faltando': ('| Conservador | Alternativos | 0 | 0 | 5 |\n', '', 'Conservador sem os fatores: Alternativos'),
     'fator repetido': ('| Agressivo | Renda Variável Global |', '| Agressivo | Renda Fixa Global |', 'Agressivo / Renda Fixa Global repetido'),
@@ -52,7 +53,7 @@ QUEBRAS = {
     'data': ('- data_vencimento: 15/05/2035', '- data_vencimento: 31/02/2035', 'data_vencimento fora de DD/MM/AAAA'),
     'prioridade': ('- prioridade: 2', '- prioridade: 0', 'prioridade deveria ser inteiro >= 1'),
     'parametro': ('| limite_por_ativo_pct | 10 |', '| limite_por_ativo_pct | dez |', 'limite_por_ativo_pct: valor invalido'),
-    'parametro faltando': ('| limite_por_ativo_pct |', '| limite_ativo |', 'parametros_recomendacao: falta limite_por_ativo_pct'),
+    'parametro desconhecido': ('| limite_por_ativo_pct |', '| limite_ativo |', ('parametro desconhecido: limite_ativo', 'parametros_recomendacao: falta limite_por_ativo_pct')),
 }
 
 
@@ -64,4 +65,5 @@ def test_regra_quebrada_falha(tmp_path, trecho, troca, erro):
     arquivo.write_text(texto.replace(trecho, troca), encoding='utf-8')
     codigo, saida = _conferir(arquivo)
     assert codigo != 0
-    assert erro in saida, saida
+    for linha in (erro,) if isinstance(erro, str) else erro:
+        assert linha in saida, saida

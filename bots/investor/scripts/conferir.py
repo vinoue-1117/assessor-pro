@@ -44,13 +44,13 @@ ATIVO_OPCIONAIS = (
 )
 SECOES = ("cabecalho", "carteira_recomendada", "ativos_foco", "parametros_recomendacao")
 
-# Formatos dos identificadores. O schema so fixa o do CNPJ; os outros sao os
-# usuais do mercado e ficam frouxos de proposito.
+# Formatos dos identificadores: o CNPJ e o ISIN tem tamanho fixo; nos outros
+# o formato nao foi conferido, e a regra so recusa espaco, minuscula e pontuacao.
 IDENTIFICADORES = {
     "cnpj": re.compile(r"^\d{14}$"),
     "codigo_selic": re.compile(r"^\d+$"),
     "codigo_cetip": re.compile(r"^[A-Z0-9]+$"),
-    "ticker": re.compile(r"^[A-Z]{4}\d{1,2}$"),
+    "ticker": re.compile(r"^[A-Z0-9]+$"),
     "isin": re.compile(r"^[A-Z]{2}[A-Z0-9]{9}\d$"),
 }
 CAMPO = re.compile(r"^- ([a-z0-9_]+): ?(.*)$")
@@ -141,6 +141,8 @@ def conferir_cabecalho(linhas, erros):
             erros.append(f"linha {n}: cabecalho: linha fora do formato '- campo: valor'")
         elif m[1] not in CABECALHO:
             erros.append(f"linha {n}: cabecalho: campo desconhecido: {m[1]}")
+        elif m[1] in campos:
+            erros.append(f"linha {n}: cabecalho: campo repetido: {m[1]}")
         else:
             campos[m[1]] = m[2].strip()
     mes = campos.get("mes_referencia")

@@ -69,7 +69,7 @@ Rode `python3 /workspace/investor/conferir.py <arquivo da skill>`. A skill vale 
 
 Com a skill conferida, estas regras valem quando a resposta sugere um produto ou uma alocação ao assessor, ou usa a tese de um ativo foco:
 
-- **Ativos foco:** a sugestão de produto sai dos ativos foco que cabem no perfil do cliente. O ativo foco tem prioridade, mas o perfil vem antes. O argumento e o risco de um ativo foco saem da `tese` dele. Depois da `data_encerramento`, o ativo não é sugerido, e a resposta diz `oferta encerrada em DD/MM/AAAA`.
+- **Ativos foco:** a sugestão de produto sai dos ativos foco que cabem no perfil do cliente. O ativo foco tem prioridade, mas o perfil vem antes. O argumento e o risco de um ativo foco saem da `tese` dele. Depois da `data_encerramento`, o ativo não é sugerido, e a resposta diz `oferta encerrada em DD/MM/AAAA`. Ativo foco com `publico_alvo` Qualificado ou Profissional sai com o público-alvo ao lado.
 - **Mês de referência:** a linha de fontes cita o mês do arquivo: `carteira recomendada de MM/AAAA`.
 - **Valor do assessor:** quando o assessor usa na conversa um valor diferente do recomendado (o percentual de um fator de risco, o limite por ativo), a resposta usa o valor dele com o recomendado ao lado e, no fator de risco, a faixa: `pré-fixado 30% (recomendada: 20%, faixa 10–25%)`. É informação: sem pedir motivo e sem tom de alerta.
 
@@ -79,7 +79,7 @@ Com a skill conferida, estas regras valem quando a resposta sugere um produto ou
 
 Número de mercado (Selic, CDI, IPCA, taxa e preço do Tesouro Direto, cotação, variação, volume) só entra na resposta se saiu de uma chamada do `mercado.py` nesta conversa, com a `fonte` e o `consultado_em` dela. Não reaproveite JSON de outra conversa.
 
-A taxa do produto que o assessor ofereceu vem do pedido e é dita como dele. Número escrito na `tese` ou na `observacao` de um ativo foco é dado do escritório naquele mês e sai assim: `taxa teto IPCA+ 7,50%, segundo os ativos foco de 10/2026`, nunca como taxa de mercado atual.
+A taxa do produto que o assessor ofereceu vem do pedido e é dita como dele. Número escrito na `tese` ou na `observacao` de um ativo foco é dado do escritório naquele mês e sai assim: `<o número>, segundo os ativos foco de MM/AAAA`, nunca como taxa de mercado atual.
 
 ### Script
 

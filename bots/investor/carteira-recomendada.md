@@ -61,7 +61,7 @@ O `### <codigo>` é a chave do ativo foco: texto curto escolhido pelo dono, est�
 | `cnpj` | não | 14 dígitos, sem pontuação |
 | `codigo_cetip` | não | letras maiúsculas e dígitos |
 | `codigo_selic` | não | dígitos; com `data_vencimento`, separa os vencimentos do mesmo título |
-| `ticker` | não | ticker B3: 4 letras e 1 ou 2 dígitos |
+| `ticker` | não | ticker B3, em letras maiúsculas e dígitos |
 | `isin` | não | 2 letras, 9 letras ou dígitos e 1 dígito |
 | `data_vencimento` | não | `DD/MM/AAAA` |
 | `data_encerramento` | com `mercado: oferta` | `DD/MM/AAAA`; último dia em que o cliente consegue reservar ou comprar |
