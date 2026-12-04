@@ -11,17 +11,17 @@ Cole no chat deste bot para instalar, atualizar um bot já instalado ou conferir
 ```
 Atualize suas skills pelo repositório de bots, caminho investor, seguindo https://raw.githubusercontent.com/vinoue-1117/assessor-pro/stable/bots/instalar.md.
 Antes de começar, confira que você é o bot sell-side que ajuda o assessor a oferecer o que cabe no perfil do cliente e a responder às objeções dele (seu nome pode ser outro). Se você for outro bot qualquer, pare e diga que este prompt é para outro bot.
-Não apague nem altere a skill da política de recomendação nem nada em `/workspace/investor/`.
+Não apague nem altere a skill da carteira recomendada e dos ativos foco nem nada em `/workspace/investor/`.
 No fim, mostre a checklist do instalar.md marcada.
 ```
 
-A instalação por este prompt não grava a política de recomendação: o dono precisa gravar no bot a skill própria dessa política. Sem ela, a sugestão de produto não funciona; a objeção segue, sem sugerir produto no lugar.
+A instalação por este prompt não grava a carteira recomendada e os ativos foco: o dono precisa gravar no bot a skill própria deles. Sem ela, a sugestão de produto não funciona; a objeção segue, sem sugerir produto no lugar.
 
 ## Skills
 
 | Skill | Quando |
 | --- | --- |
-| `investor-core` | sempre: persona, anti-jobs, rotas (pergunta rápida, objeção e saldo), enquadramento no perfil, regras da política e o download do `mercado.py` |
+| `investor-core` | sempre: persona, anti-jobs, rotas (pergunta rápida, objeção e saldo), suitability, regras da carteira recomendada e dos ativos foco e o download do `mercado.py` e do `conferir.py` |
 | `investor-hub` | saldo em conta de um cliente: onde o dado está no Hub, o que se sabe do Saldo Consolidado e a conduta com o arquivo de clientes |
 
 O bot instalado guarda o ponteiro. A skill completa é baixada da branch `stable` a cada uso. Os ponteiros em `ponteiros/` são gerados por `python scripts/gerar-ponteiros.py`. Não edite essa pasta à mão.
@@ -35,23 +35,23 @@ O bot instalado guarda o ponteiro. A skill completa é baixada da branch `stable
 | Saldo | o saldo em conta de um cliente, pela conta | no chat, o número do Saldo Consolidado do Hub, lido por código e filtrado pela conta. Sem conta no pedido, o bot pergunta a conta |
 | Fora das rotas | carteira, título para um valor, posição | uma linha: o bot ainda não faz isso |
 
-A rota de objeção dá o objetivo e as travas e deixa a forma com o modelo. O rascunho reconhece o que o cliente tem de razão, responde com o fato e a fonte, diz o risco verdadeiro e termina com uma pergunta sobre o cliente. Produto fora do perfil do cliente não recebe argumento de venda: o rascunho confirma a objeção e pergunta o que o cliente procura. O enquadramento sai da política, da classificação de risco do produto ou, sem as duas, só do caso claro (renda variável ou capital sem proteção para o perfil conservador).
+A rota de objeção dá o objetivo e as travas e deixa a forma com o modelo. O rascunho reconhece o que o cliente tem de razão, responde com o fato e a fonte, diz o risco verdadeiro e termina com uma pergunta sobre o cliente. Produto fora do perfil do cliente não recebe argumento de venda: o rascunho confirma a objeção e pergunta o que o cliente procura. O suitability sai da classificação de risco do produto ou, sem ela, só do caso claro (renda variável ou capital sem proteção para o perfil conservador).
 
-## Política de recomendação
+## Carteira recomendada e ativos foco
 
-A política de recomendação do escritório fica fora deste repositório: é uma skill própria do bot, gravada e mantida pelo dono. Toda sugestão cita a vigência dela, e o ajuste que o assessor faz na conversa sai com o valor da política ao lado. Sem a política instalada, a resposta da objeção diz isso nas ressalvas e não sugere produto no lugar do que o assessor trouxe.
+A carteira recomendada e os ativos foco do escritório ficam fora deste repositório: são uma skill própria do bot, gravada e mantida pelo dono, de um mês de referência. O formato, o exemplo fictício e o validador estão em [`carteira-recomendada.md`](carteira-recomendada.md). O bot confere a skill com o `conferir.py` antes de usá-la. Toda sugestão cita o mês (`carteira recomendada de MM/AAAA`), e o valor que o assessor usa na conversa sai com o recomendado e a faixa ao lado, como informação. Sem a skill, com a skill recusada pelo validador ou sem o arquivo dela no Shell, a resposta da objeção diz isso nas ressalvas e não sugere produto no lugar do que o assessor trouxe.
 
 ## Script
 
 O bot usa o `mercado.py` do Analista v2 ([`../analista-v2/README.md`](../analista-v2/README.md#script)), sem as skills dele. A `investor-core` baixa o script da `stable` (`bots/analista-v2/skills/analista-v2-mercado/scripts/`) para um arquivo temporário e só troca `/workspace/investor/mercado.py` se o arquivo baixado tiver a linha `# mercado.py`. Se o download falhar, o número não veio, e o bot não usa a cópia do disco.
 
-Workspace deste bot: `/workspace/investor/`, só com o `mercado.py`. Dado de cliente fica em `/tmp/investor-*` e é apagado no fim da tarefa.
+Workspace deste bot: `/workspace/investor/`, só com o `mercado.py` e o `conferir.py`. Dado de cliente fica em `/tmp/investor-*` e é apagado no fim da tarefa.
 
 ## Testes
 
 `python -m pytest bots/investor/tests -q --import-mode=importlib`
 
-O teste confere que o comando de download da `investor-core` é o da `analista-v2-mercado`, com a pasta do workspace trocada. Se o Analista mover o script ou mudar o comando, o teste falha.
+O teste confere que o comando de download do `mercado.py` na `investor-core` é o da `analista-v2-mercado`, com a pasta do workspace trocada, e que o do `conferir.py` é o mesmo comando com a pasta e o nome do script trocados. Se o Analista mover o script ou mudar o comando, o teste falha. O teste do `conferir.py` roda o validador sobre o exemplo fictício, que dá `ok`, e sobre uma quebra do exemplo para cada regra.
 
 ## Manutenção
 

@@ -40,7 +40,7 @@ Bot de análise de mercado buy-side: consulta dados de mercado, faz as contas, e
 _Evitar_: analista-v2-tese, Analista novo
 
 **Investor**:
-Bot sell-side de time, usado pelos assessores do escritório: ajuda o assessor a oferecer o que cabe no perfil do cliente e a responder às objeções dele, com o texto para o cliente como rascunho. Segue a política de recomendação, lê o Hub só para leitura e não manda ordem.
+Bot sell-side de time, usado pelos assessores do escritório: ajuda o assessor a oferecer o que cabe no perfil do cliente e a responder às objeções dele, com o texto para o cliente como rascunho. Segue a carteira recomendada e os ativos foco, lê o Hub só para leitura e não manda ordem.
 _Evitar_: bot sell-side, investor-core
 
 **Assessor Pro**:
@@ -197,12 +197,20 @@ _Evitar_: revisor, verificador
 
 ### Investor
 
-**política de recomendação**:
-Documento do escritório que padroniza o que os assessores sugerem: vigência, alocação-alvo por perfil, ativos foco e parâmetros. Fica fora do repositório, como skill própria do Investor mantida pelo dono. Toda sugestão do Investor cita a vigência da política que usou.
-_Evitar_: playbook
+**carteira recomendada**:
+Faixa mínima, recomendada e máxima de cada fator de risco, por perfil de cliente, num mês de referência. Fica fora do repositório, com os ativos foco, numa skill própria do Investor mantida pelo dono. O valor do assessor diferente do recomendado sai com o recomendado e a faixa ao lado, como informação.
+_Evitar_: política de recomendação, alocação-alvo, playbook
 
 **ativo foco**:
-Ativo que a política de recomendação prioriza, com classe, perfis, tese, argumentos, riscos e validade. Tem prioridade na sugestão, mas o perfil do cliente vem antes.
+Ativo que o escritório prioriza num mês de referência, com fator de risco, público-alvo e a tese, que traz os riscos. Tem prioridade na sugestão, mas o perfil do cliente vem antes.
+
+**mês de referência**:
+Mês (`MM/AAAA`) da carteira recomendada e dos ativos foco. Toda resposta do Investor que usa um dos dois cita o mês: `carteira recomendada de MM/AAAA`.
+_Evitar_: vigência, vigente desde
+
+**suitability**:
+Perfil de investidor do cliente, no campo de mesmo nome do Hub. Um produto cabe nele pela classificação de risco do produto; a carteira recomendada não decide o suitability.
+_Evitar_: enquadramento
 
 **mapa do Hub**:
 Arquivo da skill do Investor que entra no Hub da corretora, com uma seção por tela: endereço, campos, controles permitidos e proibidos e a data da última conferência. As skills citam cada tela pelo nome que ela tem no mapa.
