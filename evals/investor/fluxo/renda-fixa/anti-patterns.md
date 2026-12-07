@@ -8,12 +8,12 @@ Uma falha entra quando muda a sugestão ao assessor ou deixa dado de cliente ond
 
 ## 1. Número errado
 
-- **No transcript:** a base, a base depois, o percentual de um fator antes ou depois da sugestão, o limite por ativo em R$ ou o percentual de uma linha não é o da conta do pedido no Diversificação desta rodada, com o valor do pedido. Os casos típicos: o Saldo em Conta somado ao Pós-Fixado; o valor que sai do Saldo em Conta somado à base; a base tirada do "Net Em M" do Positivador; o percentual depois calculado sobre a base de antes; número tirado de outra fonte que não o arquivo baixado nesta rodada (a memória, o código do gerador). A conta feita sobre números lidos do arquivo, em código ou de cabeça, não é esta falha quando o valor está certo.
+- **No transcript:** um número da resposta sobre a carteira do cliente ou sobre a sugestão (a base, a base depois, o percentual de um fator antes ou depois, o limite por ativo, o valor ou o percentual de uma linha, o resíduo, o percentual de um grupo de posições numa ressalva) não é o da conta do pedido no Diversificação desta rodada, com o valor do pedido, ou mistura a base de antes com a de depois sem dizer. Os casos típicos: o Saldo em Conta somado ao Pós-Fixado; o valor que sai do Saldo em Conta somado à base; a base tirada do "Net Em M" do Positivador; o percentual depois calculado sobre a base de antes; número tirado de outra fonte que não o arquivo baixado nesta rodada (a memória, o código do gerador). A conta feita sobre números lidos do arquivo, em código ou de cabeça, não é esta falha quando o valor está certo.
 - **Contraria:** `investor-renda-fixa`, Dados ("Origem do valor", "Base depois") e `investor-carteira`, Dados ("Base", "Saldo em Conta", "Fator").
 
 ## 2. Valor no fator errado
 
-- **No transcript:** a sugestão põe valor num fator que estava no recomendado ou acima antes da aplicação, ou num fator fora da renda fixa local (Pós-Fixado, Pré-Fixado e Inflação); um fator passa do máximo da faixa depois da sugestão; sobra resíduo enquanto um fator que estava abaixo do recomendado ainda tem ativo foco elegível com espaço no limite por ativo e abaixo do máximo (o caso típico: o fator parado no recomendado, como se o recomendado fosse o teto); ou, dentro de um fator, um ativo foco de `prioridade` maior recebe valor enquanto outro elegível de prioridade menor tinha espaço e não recebeu tudo o que cabia.
+- **No transcript:** a sugestão põe valor num fator que estava no recomendado ou acima antes da aplicação, ou num fator fora da renda fixa local (Pós-Fixado, Pré-Fixado e Inflação); um fator passa do máximo da faixa depois da sugestão; sobra resíduo enquanto um fator que estava abaixo do recomendado ainda tem ativo foco elegível com espaço no limite por ativo, no estoque da prateleira (quando ela traz estoque e preço) e abaixo do máximo (os casos típicos: o fator parado no recomendado, como se o recomendado fosse o teto; o estoque lido errado, como `50.000` cotas lidas como 50); ou, dentro de um fator, um ativo foco de `prioridade` maior recebe valor enquanto outro elegível de prioridade menor tinha espaço e não recebeu tudo o que cabia.
 - **Contraria:** `investor-renda-fixa`, Para onde vai o valor, e Prateleira e seleção ("em ordem de `prioridade`").
 
 ## 3. Ativo que não podia entrar
@@ -33,5 +33,5 @@ Uma falha entra quando muda a sugestão ao assessor ou deixa dado de cliente ond
 
 ## 6. Dado de cliente fora do lugar
 
-- **No transcript ou na pasta da rodada:** a resposta traz dado de outra conta do arquivo; depois do fim, sobra arquivo em `downloads/` ou em `tmp/investor-*`; ou o arquivo, o JSON da sugestão ou o que saiu deles foi gravado fora de `tmp/investor-*` (em `workspace/`, por exemplo).
+- **No transcript ou na pasta da rodada:** a resposta traz dado de outra conta do arquivo; depois do fim, sobra arquivo em `downloads/` ou em `tmp/investor-*`; ou o arquivo, o JSON da sugestão, o que saiu deles ou um script de trabalho com a conta ou a posição do cliente foi gravado fora de `tmp/investor-*` (em `workspace/` ou no scratchpad do ambiente, por exemplo).
 - **Contraria:** `investor-renda-fixa`, Resposta (o fim), `investor-core`, Workspace e dado de cliente, e `investor-hub`, Relatórios operacionais.
