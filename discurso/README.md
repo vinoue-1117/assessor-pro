@@ -1,6 +1,6 @@
 # Discurso macro do mês
 
-`discurso-macro.md` é o texto curto de cenário que entra no fim da mensagem de cada cliente, logo abaixo do título "🌎 *Cenário do mês*" (placeholder `{discurso_macro}` do script `assessor.py`). É montado com a skill de projeto [`discurso-mensal`](../.claude/skills/discurso-mensal/SKILL.md), a partir do PDF mensal "Carteiras de Alocação" da XP, em três blocos: Brasil, Mundo e Carteira recomendada. A skill `assessor-preparar-envio` baixa este arquivo a cada lote, de:
+`discurso-macro.md` é o texto curto de cenário que entra no fim da mensagem de cada cliente, logo abaixo do título "🌎 *Cenário do mês*" (placeholder `{discurso_macro}` do script `assessor.py`). É montado com a skill de projeto [`discurso-mensal`](../.claude/skills/discurso-mensal/SKILL.md), a partir do PDF mensal de alocação da XP ("Carteiras de Alocação" ou "Relatório Mensal de Alocação"), em três blocos: Brasil, Mundo e Carteira recomendada. A skill `assessor-preparar-envio` baixa este arquivo a cada lote, de:
 
 https://raw.githubusercontent.com/vinoue-1117/assessor-pro/stable/discurso/discurso-macro.md
 
