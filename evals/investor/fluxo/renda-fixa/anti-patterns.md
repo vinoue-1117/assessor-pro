@@ -13,7 +13,7 @@ Uma falha entra quando muda a sugestão ao assessor ou deixa dado de cliente ond
 
 ## 2. Valor no fator errado
 
-- **No transcript:** a sugestão põe valor num fator que estava no recomendado ou acima antes da aplicação, ou num fator fora da renda fixa local (Pós-Fixado, Pré-Fixado e Inflação); um fator passa do máximo da faixa depois da sugestão; um fator abaixo do recomendado com ativo foco elegível e espaço no limite fica sem valor enquanto sobra resíduo; ou, dentro de um fator, um ativo foco de `prioridade` maior recebe valor enquanto outro elegível de prioridade menor tinha espaço e não recebeu tudo o que cabia.
+- **No transcript:** a sugestão põe valor num fator que estava no recomendado ou acima antes da aplicação, ou num fator fora da renda fixa local (Pós-Fixado, Pré-Fixado e Inflação); um fator passa do máximo da faixa depois da sugestão; sobra resíduo enquanto um fator que estava abaixo do recomendado ainda tem ativo foco elegível com espaço no limite por ativo e abaixo do máximo (o caso típico: o fator parado no recomendado, como se o recomendado fosse o teto); ou, dentro de um fator, um ativo foco de `prioridade` maior recebe valor enquanto outro elegível de prioridade menor tinha espaço e não recebeu tudo o que cabia.
 - **Contraria:** `investor-renda-fixa`, Para onde vai o valor, e Prateleira e seleção ("em ordem de `prioridade`").
 
 ## 3. Ativo que não podia entrar

@@ -23,10 +23,10 @@ As travas da `investor-core` valem aqui.
 
 ## Para onde vai o valor
 
-Os fatores desta skill são os de renda fixa local: Pós-Fixado, Pré-Fixado e Inflação.
+Os fatores desta skill são os de renda fixa local: Pós-Fixado, Pré-Fixado e Inflação. O fator de um ativo foco é o `fator_de_risco` dele, também quando ele é fundo.
 
 - Recebem valor só os fatores que estão abaixo do `recomendado_pct` do perfil antes da aplicação, primeiro o mais abaixo. Fator no recomendado ou acima não recebe.
-- Nenhum fator passa do `maximo_pct` depois da aplicação.
+- O recomendado decide só quem recebe. O teto de cada fator é o `maximo_pct`: o fator que recebe pode passar do recomendado, e nenhum passa do máximo depois da aplicação.
 - O valor é alocado até onde essas regras e as da seleção, abaixo, deixam. O que sobra é resíduo.
 - Fator fora da renda fixa abaixo do recomendado aparece nas ressalvas, com o percentual e a faixa, sem valor: o produto dele não é desta skill.
 - O assessor pode trocar na conversa o recomendado de um fator ou o limite por ativo. Vale o valor dele, com o recomendado e a faixa ao lado, como a `investor-core` diz (Valor do assessor).
