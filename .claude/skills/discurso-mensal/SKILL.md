@@ -1,17 +1,22 @@
 ---
 name: discurso-mensal
-description: 'Monta o discurso macro do mês (discurso/discurso-macro.md, bloco "Cenário do mês" da mensagem de WhatsApp) a partir do PDF mensal "Carteiras de Alocação" da XP. Trigger: PDF de Carteiras de Alocação anexado, "montar o discurso/cenário do mês", "atualizar discurso macro".'
+description: 'Monta o discurso macro do mês (discurso/discurso-macro.md, bloco "Cenário do mês" da mensagem de WhatsApp) a partir do PDF mensal de alocação da XP ("Carteiras de Alocação" ou "Relatório Mensal de Alocação"). Trigger: PDF de Carteiras de Alocação ou de Relatório Mensal de Alocação anexado, "montar o discurso/cenário do mês", "atualizar discurso macro".'
 ---
 
 # Discurso mensal
 
-Condensa o PDF mensal "Carteiras de Alocação Brasil" da XP no bloco "Cenário do mês" que o `assessor.py` coloca, igual para todos os clientes, no fim da mensagem de WhatsApp. Uso exclusivo de Victor neste repo; não é distribuída aos assessores.
+Condensa o PDF mensal de alocação da XP no bloco "Cenário do mês" que o `assessor.py` coloca, igual para todos os clientes, no fim da mensagem de WhatsApp. Uso exclusivo de Victor neste repo; não é distribuída aos assessores.
 
 ## Fonte
-Só o PDF fornecido na conversa. Páginas que importam:
-- **Carta do CIO**: leitura de Brasil e mundo.
-- **Perspectivas por Classe de Ativo**: visão por classe.
-- **Carteiras de Alocação Brasil**: o parágrafo de abertura ("Neste mês…") e a tabela "Mudanças realizadas por política".
+Só o PDF fornecido na conversa. A XP publica o conteúdo em dois formatos, e as páginas que importam mudam de nome:
+
+| Conteúdo | PDF "Carteiras de Alocação" | PDF "Relatório Mensal de Alocação" |
+|---|---|---|
+| Leitura de Brasil e mundo | Carta do CIO | Cenário Macroeconômico, a começar pelo quadro "Resumo" |
+| Visão por classe | Perspectivas por Classe de Ativo | Perspectivas por Classe de Ativo e Posicionamento por Classe de Ativo |
+| Mudanças na carteira | Carteiras de Alocação Brasil: o parágrafo de abertura ("Neste mês…") e a tabela "Mudanças realizadas por política" | Carteiras de Alocação Brasil: o quadro de texto acima da tabela de pesos |
+
+O "Relatório Mensal de Alocação" não tem tabela de mudanças. Mudança por perfil só entra se o quadro de texto a descrever; não compare a tabela de pesos com a do mês anterior.
 
 Glossário e disclaimers ficam de fora. Nada de conhecimento geral, notícia ou dado de mês anterior: se o PDF não diz, o texto não diz.
 
