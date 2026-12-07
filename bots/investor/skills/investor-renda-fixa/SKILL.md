@@ -61,4 +61,4 @@ No chat, nesta ordem:
 4. **Resíduo:** quanto ficou sem alocar e por quê. Sem resíduo, diga que o valor foi todo alocado.
 5. **Ressalvas:** os avisos do `conferir.py`, os ativos foco que ficaram fora e o motivo de cada um, e os fatores fora da renda fixa abaixo do recomendado.
 
-A resposta não traz dado de outra conta. Os arquivos do Hub, inclusive os da prateleira, ficam só em `/tmp/investor-*` e são apagados no fim da tarefa, junto com o JSON e o que o navegador deixou na pasta de downloads.
+A resposta não traz dado de outra conta. Todo arquivo da tarefa (os do Hub, inclusive os da prateleira, o script com a conta e o JSON) fica só em `/tmp/investor-*` e é apagado no fim, junto com o que o navegador deixou na pasta de downloads.
