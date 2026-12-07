@@ -15,8 +15,6 @@ Os relatórios saem da tela `Relatórios operacionais`, um por vez, e o número 
 - Filtre pela conta do pedido antes de mostrar qualquer coisa. A resposta não traz dado de outro cliente. Conta que não está no arquivo sai sem número.
 - O arquivo fica só em `/tmp/investor-*` e é apagado no fim da tarefa, em toda saída, junto com o que o navegador deixou na pasta de downloads.
 
-Os acentos vêm certos, no cabeçalho e nos valores.
-
 ## Saldo Consolidado
 
 O saldo em conta sai do arquivo "Saldo Consolidado". O que foi conferido no arquivo:
@@ -25,6 +23,7 @@ O saldo em conta sai do arquivo "Saldo Consolidado". O que foi conferido no arqu
 - Colunas "Conta", "Cliente" (o nome), "Assessor", "D0", "D+1", "D+2", "D+3" e "Total". "D0" é o saldo de hoje. O significado de "D+1" a "D+3" e de "Total" não foi conferido.
 - "Conta" é o número da conta, como texto só com dígitos, sem zero à esquerda.
 - O nome do arquivo (`Codigo_<usuário>_RelatorioSaldoConsolidado_AAAAMM.xlsx`) traz só o mês: o dado é do dia do pedido.
+- Os acentos vêm certos, no cabeçalho e nos valores.
 
 ## Diversificação e Positivador
 
