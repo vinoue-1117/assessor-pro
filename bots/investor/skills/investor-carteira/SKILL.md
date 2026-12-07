@@ -5,7 +5,7 @@ description: 'Avaliação da carteira de um cliente contra a carteira recomendad
 
 # Investor — carteira do cliente contra a carteira recomendada
 
-O assessor pede a avaliação da carteira de um cliente. A resposta é um diagnóstico, numa Page: os fatores de risco fora da faixa da carteira recomendada do perfil do cliente, os ativos fora do perfil, os ativos acima do limite por ativo e os ativos foco que cobrem os fatores abaixo da faixa. O diagnóstico não diz quanto comprar, vender ou mover, nem em R$ nem em percentual. Aplicar um valor é outro pedido, que o bot ainda não faz.
+O assessor pede a avaliação da carteira de um cliente. A resposta é um diagnóstico, numa Page: os fatores de risco fora da faixa da carteira recomendada do perfil do cliente, os ativos fora do perfil, os ativos acima do limite por ativo e os ativos foco que cobrem os fatores abaixo da faixa. O diagnóstico não diz quanto comprar, vender ou mover, nem em R$ nem em percentual. Aplicar um valor em renda fixa é outro pedido, da skill `investor-renda-fixa`.
 
 As travas da `investor-core` valem aqui.
 

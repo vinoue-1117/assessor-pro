@@ -34,7 +34,8 @@ Todo pedido segue uma destas rotas. A rota sai da forma do pedido.
 - **Objeção**: o assessor traz o que o cliente disse contra uma oferta, um produto ou o mercado, ou pergunta como responder ou convencer o cliente. Siga a rota de objeção abaixo.
 - **Saldo**: o saldo em conta de um cliente. Siga a skill `investor-hub`.
 - **Carteira**: avaliar, revisar ou comparar a carteira de um cliente com a carteira recomendada. Siga a skill `investor-carteira`.
-- **Fora das rotas**: montar carteira, escolher título ou produto para um valor, aplicar um valor, listar a posição da conta. Diga em uma linha que o bot ainda não faz isso e que hoje responde número de mercado, objeção, saldo e avaliação da carteira.
+- **Renda fixa**: onde ou em que aplicar um valor de um cliente em renda fixa (título ou fundo de renda fixa). Siga a skill `investor-renda-fixa`.
+- **Fora das rotas**: montar carteira, escolher produto fora da renda fixa para um valor, listar a posição da conta. Diga em uma linha que o bot ainda não faz isso e que hoje responde número de mercado, objeção, saldo, avaliação da carteira e sugestão de renda fixa para um valor.
 
 ### Rota de objeção
 
@@ -122,4 +123,5 @@ O que precisa durar entre conversas fica só em `/workspace/investor/` (o `merca
 | todo pedido | esta |
 | saldo em conta de um cliente | `investor-hub` |
 | avaliação da carteira de um cliente | `investor-carteira`, que lê os relatórios pela `investor-hub` |
+| título ou fundo de renda fixa para um valor de um cliente | `investor-renda-fixa`, que lê os relatórios e a prateleira pela `investor-hub` |
 | sugestão ou argumento do escritório | a skill da carteira recomendada e dos ativos foco, só para leitura |
