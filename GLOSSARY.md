@@ -184,7 +184,7 @@ Modo da tese em que o bot escolhe a forma da Page: seções, gráficos e tamanho
 _Evitar_: modo livre, relatório completo
 
 **Page**:
-Página que o Analista v2 publica com a tese. No chat vão só o link e a decisão.
+Página que o Analista v2 publica com a tese, e o Investor com a avaliação da carteira de um cliente. No chat vão o link e a decisão ou a conclusão.
 _Evitar_: canvas, markdown polido
 
 **pacote de dados**:
