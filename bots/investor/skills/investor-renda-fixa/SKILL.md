@@ -36,6 +36,7 @@ Os fatores desta skill são os de renda fixa local: Pós-Fixado, Pré-Fixado e I
 - O produto sai dos ativos foco do fator, em ordem de `prioridade`, com as regras da `investor-core`: Suitability, `data_encerramento` e `publico_alvo` contra o público do cliente. Produto da prateleira que não é ativo foco não entra.
 - O ativo foco entra só se está à venda na prateleira. A tela de cada tipo de produto e o meio de ler cada uma estão no mapa do Hub, pela `investor-hub`: títulos na tela `Prateleira de renda fixa`, na aba do tipo, e fundos cetipados na tela `Prateleira do secundário`. Ativo foco que a prateleira não mostra à venda, ou cuja tela o mapa não cobre, fica fora, com o motivo. Quando a prateleira traz o público do produto, vale o mais restrito entre ele e o `publico_alvo`.
 - **Limite por ativo:** a posição que o cliente já tem no mesmo ativo mais o valor sugerido não passa de `limite_por_ativo_pct` da base depois. O Saldo em Conta não é ativo.
+- **Estoque:** quando a prateleira traz o estoque e o preço, o valor da linha não passa do estoque vezes o preço. Sem eles, o estoque não limita o valor.
 - **Resíduo:** o que não cabe nessas regras não vai para outro produto. A resposta diz quanto ficou de fora e por quê.
 - A sugestão é em R$, sem taxa nem preço. Quantidade e aplicação mínima ficam com o assessor na ordem.
 
@@ -56,7 +57,7 @@ No chat, nesta ordem:
 
 1. **Parâmetros:** perfil, público e de onde veio, valor e origem, base depois, limite por ativo em % e em R$, data do Diversificação e `carteira recomendada de MM/AAAA`.
 2. **Fatores de renda fixa:** para Pós-Fixado, Pré-Fixado e Inflação, o percentual atual, o mínimo, o recomendado, o máximo e o percentual depois da sugestão.
-3. **Sugestão:** uma linha por ativo foco, com o nome, o fator, o valor em R$, o percentual da base depois e o motivo. Ativo foco Qualificado ou Profissional sai com o público-alvo ao lado.
+3. **Sugestão:** uma linha por ativo foco, com o nome, o fator, o valor sugerido em R$ e em percentual da base depois, e o motivo. Ativo foco Qualificado ou Profissional sai com o público-alvo ao lado.
 4. **Resíduo:** quanto ficou sem alocar e por quê. Sem resíduo, diga que o valor foi todo alocado.
 5. **Ressalvas:** os avisos do `conferir.py`, os ativos foco que ficaram fora e o motivo de cada um, e os fatores fora da renda fixa abaixo do recomendado.
 
