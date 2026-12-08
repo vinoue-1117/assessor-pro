@@ -1,11 +1,11 @@
 ---
 name: investor-hub
-description: 'Hub do assessor e rota de saldo do Investor: siga quando o pedido for o saldo em conta de um cliente ou quando outra skill do Investor pedir um relatório do Hub.'
+description: 'Hub do assessor e rota de saldo do Investor: siga quando o pedido for o saldo em conta de um cliente ou quando outra skill do Investor pedir um relatório ou uma prateleira do Hub.'
 ---
 
 # Investor — Hub e saldo em conta
 
-Esta é a skill do Investor que entra no Hub (`hub.xpi.com.br`). Ela atende o saldo em conta de um cliente e traz os relatórios que a `investor-carteira` usa. Onde cada dado está, como chegar e o que se clica em cada tela estão no mapa do Hub: `https://raw.githubusercontent.com/vinoue-1117/assessor-pro/stable/bots/investor/skills/investor-hub/mapa-hub.md`. Os limites da `investor-core` valem aqui, e no Hub o bot só lê.
+Esta é a skill do Investor que entra no Hub (`hub.xpi.com.br`). Ela atende o saldo em conta de um cliente e traz os relatórios e as prateleiras que a `investor-carteira` e a `investor-renda-fixa` usam. Onde cada dado está, como chegar e o que se clica em cada tela estão no mapa do Hub: `https://raw.githubusercontent.com/vinoue-1117/assessor-pro/stable/bots/investor/skills/investor-hub/mapa-hub.md`. Os limites da `investor-core` valem aqui, e no Hub o bot só lê.
 
 ## Relatórios operacionais
 

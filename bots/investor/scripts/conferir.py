@@ -1,13 +1,19 @@
 # conferir.py
-"""Confere o arquivo da carteira recomendada e dos ativos foco.
+"""Confere o arquivo da carteira recomendada e dos ativos foco, e a sugestao feita com ele.
 
-Uso: python3 conferir.py <arquivo>
-Saida: "ok", ou uma linha por erro e exit code 1.
-O formato esta em bots/investor/carteira-recomendada.md.
+Uso:
+  python3 conferir.py <arquivo>
+  python3 conferir.py sugestao <arquivo> <sugestao.json>
+Saida do primeiro: "ok", ou uma linha por erro e exit code 1.
+Saida do segundo: uma linha "erro: ..." por trava quebrada (exit code 1), uma linha
+"aviso: ..." por ressalva e "ok" no fim quando nao ha erro.
+O formato do arquivo esta em bots/investor/carteira-recomendada.md; o do JSON, na
+skill investor-renda-fixa.
 """
+import json
 import re
 import sys
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
@@ -251,13 +257,14 @@ def conferir_ativos(linhas, erros):
             erros.append(f"linha {n}: codigo repetido: {codigo}")
         vistos.add(codigo)
         conferir_ativo(codigo, n, campos, erros)
+    return {codigo: campos for codigo, _, campos in ativos}
 
 
 def conferir_parametros(linhas, erros):
     linhas = tabela(linhas, PARAMETROS_COLUNAS, "parametros_recomendacao", erros)
     if linhas is None:
-        return
-    vistos = set()
+        return {}
+    vistos, valores = set(), {}
     for n, linha in linhas:
         chave = linha["chave"]
         if chave not in PARAMETROS:
@@ -266,36 +273,150 @@ def conferir_parametros(linhas, erros):
             erros.append(f"linha {n}: parametro repetido: {chave}")
         elif pct(linha["valor"]) is None:
             erros.append(f"linha {n}: {chave}: valor invalido (numero de 0 a 100): {linha['valor']}")
+        else:
+            valores[chave] = pct(linha["valor"])
         vistos.add(chave)
     for chave in sorted(PARAMETROS - vistos):
         erros.append(f"parametros_recomendacao: falta {chave}")
+    return valores
+
+
+def ler(texto):
+    """(erros, ativos foco por codigo, parametros) do arquivo."""
+    erros, ativos, parametros = [], {}, {}
+    partes = secoes(texto, erros)
+    if "cabecalho" in partes:
+        conferir_cabecalho(partes["cabecalho"], erros)
+    if "carteira_recomendada" in partes:
+        conferir_carteira(partes["carteira_recomendada"], erros)
+    if "ativos_foco" in partes:
+        ativos = conferir_ativos(partes["ativos_foco"], erros)
+    if "parametros_recomendacao" in partes:
+        parametros = conferir_parametros(partes["parametros_recomendacao"], erros)
+    return erros, ativos, parametros
 
 
 def conferir(texto):
-    erros = []
-    partes = secoes(texto, erros)
-    conferencias = {
-        "cabecalho": conferir_cabecalho,
-        "carteira_recomendada": conferir_carteira,
-        "ativos_foco": conferir_ativos,
-        "parametros_recomendacao": conferir_parametros,
-    }
-    for nome, funcao in conferencias.items():
-        if nome in partes:
-            funcao(partes[nome], erros)
-    return erros
+    return ler(texto)[0]
 
 
-def main():
-    if len(sys.argv) != 2:
-        print("uso: python3 conferir.py <arquivo>")
-        sys.exit(2)
+# Sugestao: as travas que valem para todo produto sugerido. A carteira recomendada
+# mede a lacuna e nao trava a sugestao, entao a faixa nao entra aqui.
+NIVEL_PUBLICO = {"Geral": 0, "Qualificado": 1, "Profissional": 2}
+# Caso claro da Suitability da investor-core: renda variavel ou sem capital
+# protegido fica fora do perfil conservador. Fora dele, o suitability nao foi conferido.
+FORA_DO_CONSERVADOR_N1 = {"Renda Variável"}
+FORA_DO_CONSERVADOR_N3 = {"Ações", "Multimercado"}
+
+
+def valor_positivo(bruto, zero=False):
+    """Decimal de um numero do JSON (nao bool); None se invalido ou negativo."""
+    if isinstance(bruto, bool) or not isinstance(bruto, (int, float, str)):
+        return None
     try:
-        texto = Path(sys.argv[1]).read_text(encoding="utf-8")
+        valor = Decimal(str(bruto))
+    except InvalidOperation:
+        return None
+    if not valor.is_finite() or valor < 0 or (valor == 0 and not zero):
+        return None
+    return valor
+
+
+def conferir_sugestao(ativos, parametros, sugestao, hoje):
+    """(erros, avisos) da sugestao contra os ativos foco e o limite por ativo."""
+    erros, avisos = [], []
+    if not isinstance(sugestao, dict):
+        return ["o JSON deveria ser um objeto"], []
+    perfil = str(sugestao.get("perfil", "")).strip().capitalize()
+    if perfil not in PERFIS:
+        erros.append(f"perfil desconhecido: {sugestao.get('perfil')}")
+    publico = sugestao.get("publico")
+    if publico not in NIVEL_PUBLICO:
+        erros.append(f"publico deveria ser Geral, Qualificado ou Profissional: {publico}")
+    total = valor_positivo(sugestao.get("valor"))
+    if total is None:
+        erros.append("valor deveria ser numero maior que zero")
+    base = valor_positivo(sugestao.get("base"))
+    if base is None:
+        erros.append("base deveria ser numero maior que zero")
+    linhas = sugestao.get("linhas")
+    if not isinstance(linhas, list) or not linhas:
+        erros.append("linhas deveria ser uma lista com pelo menos uma linha")
+        return erros, avisos
+    limite = parametros.get("limite_por_ativo_pct")
+    soma, vistos = Decimal(0), set()
+    for i, linha in enumerate(linhas, 1):
+        if not isinstance(linha, dict):
+            erros.append(f"linha {i}: deveria ser um objeto")
+            continue
+        codigo = linha.get("codigo")
+        onde = f"linha {i} ({codigo})"
+        valor = valor_positivo(linha.get("valor"))
+        posicao = valor_positivo(linha.get("posicao", 0), zero=True)
+        if valor is None:
+            erros.append(f"{onde}: valor deveria ser numero maior que zero")
+        if posicao is None:
+            erros.append(f"{onde}: posicao deveria ser numero >= 0")
+        if codigo in vistos:
+            erros.append(f"{onde}: codigo repetido na sugestao: junte as linhas")
+        vistos.add(codigo)
+        soma += valor or 0
+        ativo = ativos.get(codigo)
+        if ativo is None:
+            erros.append(f"{onde}: nao e ativo foco do arquivo")
+            continue
+        encerramento = ativo.get("data_encerramento")
+        if encerramento and datetime.strptime(encerramento, "%d/%m/%Y").date() < hoje:
+            erros.append(f"{onde}: oferta encerrada em {encerramento}")
+        if publico in NIVEL_PUBLICO and NIVEL_PUBLICO[ativo["publico_alvo"]] > NIVEL_PUBLICO[publico]:
+            erros.append(f"{onde}: publico-alvo {ativo['publico_alvo']}, cliente {publico}")
+        if perfil == "Conservador" and (
+            ativo.get("produto_n1") in FORA_DO_CONSERVADOR_N1
+            or ativo.get("produto_n3") in FORA_DO_CONSERVADOR_N3
+        ):
+            erros.append(f"{onde}: fora do perfil Conservador (renda variavel ou sem capital protegido)")
+        elif perfil in PERFIS:
+            avisos.append(f"{onde}: suitability nao conferido (o ativo foco nao traz a classificacao de risco)")
+        if None not in (valor, posicao, base, limite):
+            ocupado = (posicao + valor) * 100 / base
+            if ocupado > limite:
+                erros.append(
+                    f"{onde}: posicao + valor = {ocupado:.2f}% da base, acima do limite por ativo de {limite}%"
+                )
+    if total is not None and soma > total:
+        erros.append(f"soma das linhas passa do valor: {soma} > {total}")
+    return erros, avisos
+
+
+def ler_skill(caminho):
+    try:
+        return Path(caminho).read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError) as e:
         print(f"nao consegui ler o arquivo: {e}")
         sys.exit(1)
-    erros = conferir(texto)
+
+
+def main():
+    if len(sys.argv) == 4 and sys.argv[1] == "sugestao":
+        erros, ativos, parametros = ler(ler_skill(sys.argv[2]))
+        if erros:
+            print("erro: a carteira recomendada nao passou na conferencia")
+            sys.exit(1)
+        try:
+            sugestao = json.loads(Path(sys.argv[3]).read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:
+            print(f"erro: nao consegui ler o JSON: {e}")
+            sys.exit(1)
+        erros, avisos = conferir_sugestao(ativos, parametros, sugestao, date.today())
+        for linha in [f"erro: {e}" for e in erros] + [f"aviso: {a}" for a in avisos]:
+            print(linha)
+        if not erros:
+            print("ok")
+        sys.exit(1 if erros else 0)
+    if len(sys.argv) != 2:
+        print("uso: python3 conferir.py <arquivo> | python3 conferir.py sugestao <arquivo> <sugestao.json>")
+        sys.exit(2)
+    erros = conferir(ler_skill(sys.argv[1]))
     print("\n".join(erros) if erros else "ok")
     sys.exit(1 if erros else 0)
 

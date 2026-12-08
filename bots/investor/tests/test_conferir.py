@@ -1,4 +1,5 @@
 """Investor: o conferir.py aceita o exemplo e recusa cada regra quebrada."""
+import json
 import os
 import subprocess
 import sys
@@ -67,3 +68,55 @@ def test_regra_quebrada_falha(tmp_path, trecho, troca, erro):
     assert codigo != 0
     for linha in (erro,) if isinstance(erro, str) else erro:
         assert linha in saida, saida
+
+
+# Sugestao valida sobre o exemplo: base 100.000, limite por ativo de 10%.
+SUGESTAO = {
+    'perfil': 'MODERADO', 'publico': 'Geral', 'valor': 20000, 'base': 100000,
+    'linhas': [
+        {'codigo': 'NTNB-2035', 'valor': 6000, 'posicao': 4000},
+        {'codigo': 'CDB-FICTICIO-2028', 'valor': 9000},
+    ],
+}
+
+
+def _sugestao(tmp_path, sugestao):
+    arquivo = tmp_path / 'sugestao.json'
+    arquivo.write_text(json.dumps(sugestao), encoding='utf-8')
+    env = {**os.environ, 'PYTHONIOENCODING': 'utf-8'}
+    r = subprocess.run(
+        [sys.executable, str(SCRIPT), 'sugestao', str(EXEMPLO), str(arquivo)],
+        capture_output=True, encoding='utf-8', env=env,
+    )
+    return r.returncode, r.stdout
+
+
+def test_sugestao_valida_da_ok_com_aviso_de_suitability(tmp_path):
+    codigo, saida = _sugestao(tmp_path, SUGESTAO)
+    assert codigo == 0, saida
+    assert saida.splitlines()[-1] == 'ok'
+    assert saida.count('aviso: ') == 2 and 'suitability nao conferido' in saida
+
+
+def _linha(**troca):
+    return {**SUGESTAO, 'linhas': [{**SUGESTAO['linhas'][0], **troca}]}
+
+
+# (sugestao quebrada, erro esperado)
+TRAVAS = {
+    'limite com a posicao': (_linha(valor=6001), 'acima do limite por ativo de 10%'),
+    'oferta encerrada': (_linha(codigo='DEB-FICTICIA-2031'), 'oferta encerrada em 20/10/2026'),
+    'publico-alvo': (_linha(codigo='MM-FICTICIO', valor=1000, posicao=0), 'publico-alvo Qualificado, cliente Geral'),
+    'fora do perfil': ({**_linha(codigo='MM-FICTICIO', valor=1000, posicao=0), 'perfil': 'Conservador', 'publico': 'Qualificado'}, 'fora do perfil Conservador'),
+    'fora dos ativos foco': (_linha(codigo='CDB-OUTRO'), 'nao e ativo foco do arquivo'),
+    'codigo repetido': ({**SUGESTAO, 'linhas': [SUGESTAO['linhas'][0]] * 2}, 'codigo repetido na sugestao'),
+    'soma': ({**SUGESTAO, 'valor': 14999}, 'soma das linhas passa do valor'),
+}
+
+
+@pytest.mark.parametrize('sugestao, erro', TRAVAS.values(), ids=TRAVAS.keys())
+def test_sugestao_com_trava_quebrada_falha(tmp_path, sugestao, erro):
+    codigo, saida = _sugestao(tmp_path, sugestao)
+    assert codigo != 0
+    assert erro in saida, saida
+    assert 'ok' not in saida.splitlines()
