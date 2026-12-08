@@ -11,7 +11,7 @@ Tese, comparação, relatório ou análise aprofundada sai como Page em pt-BR, n
 
 O dono está esperando. Faça cada passo uma vez, você mesmo: refazer uma conta na tese final e republicar a Page depois de erro de compilação fazem parte do passo. O único subagente desta skill é o fact_checker da seção 3, chamado uma vez: não passe dados, escrita, correção nem a Page a outro subagente, e não rode outro revisor nem uma segunda conferência.
 
-Número de mercado só entra se `analista-v2-mercado` tiver trazido o JSON nesta conversa. Conta em Python, não de cabeça. Siga a persona de `analista-v2-core`.
+Número de mercado só entra se `analista-v2-mercado` tiver trazido o JSON nesta conversa. Taxa de crédito privado entra pela regra de fonte da `analista-v2-mercado`, em `numeros` de `web`. Conta em Python, não de cabeça. Siga a persona de `analista-v2-core`.
 
 ## 0. Modo
 
@@ -41,7 +41,7 @@ Grave o pacote em `/tmp/analista-v2-dados-<slug>.json` com `json.dump` em Python
 ```
 
 - `mercado`: o JSON do script, sem editar número.
-- `web`: só página que você abriu de fato, com a data do documento ou da publicação. O resumo que a busca devolve não é página aberta: número que só aparece nele não entra no pacote nem na Page. Abra as páginas de que a decisão depende, começando pela fonte primária (`analista-v2-mercado`, Regras), e não todas as que a busca trouxer. Número de fundamento ou de projeção que a tese usa (lucro, receita, dívida, expectativa do boletim Focus) entra em `numeros` como está no documento, com a unidade e o período. Fundamento, projeção, resultado recente e notícia vêm da busca e da leitura web nativas deste bot. Em tese sobre empresa, confira a data do último trimestre divulgado. Em tese sobre ativo com ticker no `yfinance`, rode `historico` da última semana antes de concluir. Em tese sobre Tesouro Direto ou taxa, o script só traz o valor mais recente: a variação da última semana fica sem conferir, e isso vai para a linha do chat (seção 6).
+- `web`: só página que você abriu de fato, com a data do documento ou da publicação. O resumo que a busca devolve não é página aberta: número que só aparece nele não entra no pacote nem na Page. Abra as páginas de que a decisão depende, começando pela fonte primária (`analista-v2-mercado`, Regras), e não todas as que a busca trouxer. Número de fundamento ou de projeção que a tese usa (lucro, receita, dívida, expectativa do boletim Focus) entra em `numeros` como está no documento, com a unidade e o período. Fundamento, projeção, resultado recente e notícia vêm da busca e da leitura web nativas deste bot. Em tese sobre empresa, confira a data do último trimestre divulgado. Em tese sobre ativo com ticker no `yfinance`, rode `historico` da última semana antes de concluir. Em tese sobre Tesouro Direto ou taxa, o script só traz o valor mais recente: a variação da última semana fica sem conferir, e isso vai para a linha do chat (seção 6). Taxa de crédito privado fica fora desse caso e segue a fonte da `analista-v2-mercado`.
 - `contas`: o que o Python imprimiu a partir de `mercado` e dos `numeros` de `web` (variação, múltiplo, assimetria). Dado que o dono deu nesta conversa e que a tese usa (o prazo, por exemplo) também entra em `contas`, como ele deu, com a chave `origem_<nome>` valendo `"informado pelo dono"`. Premissa sua (o custo de capital, um prazo que você assumiu) não leva `origem_`: essa chave é só para dado que o dono deu.
 
 Conhecimento geral e estável (regra de imposto, como o título paga) não pede página aberta e não entra no pacote.

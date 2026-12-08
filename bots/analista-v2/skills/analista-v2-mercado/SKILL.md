@@ -5,7 +5,7 @@ description: 'Analista v2: use sempre que precisar de cotação, histórico de p
 
 # Mercado
 
-Consulta de preço, histórico e opções via `yfinance`, de Selic, CDI e IPCA pelo Banco Central e de taxa do Tesouro Direto pelo Tesouro Transparente. Todo número de mercado vem de uma chamada feita na hora. Se a chamada falhar, pare essa parte e diga que o dado não veio. Não invente cotação, volume, cadeia ou taxa.
+Consulta de preço, histórico e opções via `yfinance`, de Selic, CDI e IPCA pelo Banco Central e de taxa do Tesouro Direto pelo Tesouro Transparente. Todo número que este script traz vem de uma chamada feita na hora. Se a chamada falhar, pare essa parte e diga que o dado não veio. Não invente cotação, volume, cadeia ou taxa.
 
 ## Script
 
@@ -31,10 +31,11 @@ Ticker B3 de 4 letras e 1 ou 2 números (PETR4, BOVA11) vira `.SA`. Ticker dos E
 
 ## Regras
 
-- Todo número publicado traz a `fonte` da chamada (`yfinance`, `bcb-sgs` ou `tesouro-transparente`) e `consultado_em` (`America/Sao_Paulo`) da chamada desta vez. Não reaproveite JSON de outra conversa.
+- Todo número que sai do script traz a `fonte` da chamada (`yfinance`, `bcb-sgs` ou `tesouro-transparente`) e `consultado_em` (`America/Sao_Paulo`) da chamada desta vez. Não reaproveite JSON de outra conversa.
 - Quando o atraso mudar a decisão (preço de agora, execução, stop), avise que o `yfinance` atrasa cerca de 15 minutos.
 - Se o comando sair com `erro` ou exit code diferente de zero, pare essa parte e diga que o dado não veio. Não complete com memória, com busca web nem com outra fonte.
 - Opções da B3, curva de DI futuro e taxa indicativa do mercado secundário de títulos públicos não vêm por este script. `opcoes` em ticker `.SA` devolve erro no JSON: repasse o erro e pare essa parte. Se o dono pedir um desses dados, avise que o script não traz e não estime.
+- Taxa de crédito privado (CRA, CRI, debênture) não vem por este script. A fonte primária é a taxa indicativa da Anbima, lida em página aberta, com a data a que a taxa se refere. Não use agregador de prateleira de corretora (a prateleira XP e sites que a replicam) como fonte de taxa, a menos que o dono peça explicitamente essa fonte. Se a Anbima não tiver o papel, diga isso e só então cite outra fonte, nomeando-a.
 - Conta (variação, múltiplo, assimetria, spread) é feita em Python, com o JSON da chamada como entrada. Múltiplo usa também o número de fundamento lido na web, com a página e a data. Não faça a conta de cabeça e não arredonde para a conta fechar.
 - Fundamentos, projeção, resultado recente e notícia: use a busca e a leitura web nativas deste bot. As conferências desta regra valem na tese e na resposta com lado da rota de chat (`analista-v2-core`, Entrega). Na rota de chat, quando o ativo só ilustra um conceito, nem elas nem o aviso de variação valem. Em análise de empresa, confira a data do último trimestre divulgado. Em análise de ativo com ticker no `yfinance`, rode `historico` da última semana antes de concluir. `tesouro` e `taxa` trazem só o valor mais recente: nesses casos, diga que a variação da última semana não foi conferida. Se a busca não achar a data ou o documento, diga que não achou. Não preencha o buraco.
 - O resumo que a busca devolve não é página aberta. Número de fundamento, consenso, preço-alvo ou projeção que só aparece no resumo não entra na resposta de chat, no pacote nem na Page: abra a página que traz o número, ou siga sem ele.
